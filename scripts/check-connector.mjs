@@ -5,7 +5,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = process.argv[2] ? resolve(process.argv[2]) : join(dirname(fileURLToPath(import.meta.url)), '..', 'connector');
-const URL = 'https://www.vibeleads.app/mcp';
+const URL = 'https://www.vibeleads.app/mcp/work';
 const CATEGORIES = ['Business & Operations', 'Communication', 'Creativity', 'Data & Analytics', 'Developer Tools', 'Education & Research', 'Entertainment', 'Finance', 'Healthcare', 'Other', 'Productivity', 'Scientific Research', 'Security', 'Travel'];
 const failures = [];
 let checks = 0;
@@ -71,6 +71,10 @@ check(/^https:\/\//.test(manifests.claude.privacyPolicyUrl || ''), 'claude: priv
 const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
 for (const part of ['Where the data comes from', 'Legal basis', 'Opt-out']) check(readme.includes(`**${part}:**`), `README: ${part} missing`);
 check(!readme.includes('](../'), 'README: link leaves the plugin folder');
+// This edition connects to the work-contacts-only address, so nothing in it may offer more.
+const OFFERS_PRIVATE = /personal (e-?mail|phone)[^.]*(only when|look-ups run)|mobile (number|look-ups?)[^.]*only when/i;
+check(readme.includes('work contacts only'), 'README: must say work contacts only');
+for (const [k, text] of Object.entries({ README: readme, longDescription: i.longDescription || '' })) check(!OFFERS_PRIVATE.test(text), `${k}: offers private contacts`);
 
 // Skills: frontmatter, no old Apify-hosted call shapes.
 const skills = readdirSync(join(ROOT, 'skills'));
@@ -78,6 +82,8 @@ check(skills.length >= 1, 'at least one skill');
 for (const s of skills) {
   const text = readFileSync(join(ROOT, 'skills', s, 'SKILL.md'), 'utf8');
   check(new RegExp(`^---\\nname: ${s}\\ndescription: .+\\n---\\n`).test(text), `${s}: frontmatter name/description`);
+  // The directory refuses a guide that tells the assistant to avoid other tools.
+  check(!/do not use other|never use other|instead of other tools/i.test(text), `${s}: tells the assistant not to use other tools`);
   for (const bad of ['mcp.apify.com', 'khadinakbar--vibeleads', 'call-actor']) check(!text.includes(bad), `${s}: mentions ${bad}`);
 }
 

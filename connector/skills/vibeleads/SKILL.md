@@ -1,6 +1,6 @@
 ---
 name: vibeleads
-description: Use whenever the user wants leads, prospects, buyers or local businesses to sell to, wants to check websites or emails of leads, export or clean a lead list, set up weekly lead searches, or asks about VibeLeads, its prices or their saved searches. Works through the VibeLeads connector (vibeleads.app/mcp).
+description: Use whenever the user wants leads, prospects, buyers or local businesses to sell to, wants to check websites or emails of leads, export or clean a lead list, set up weekly lead searches, or asks about VibeLeads, its prices or their saved searches. Works through the VibeLeads connector (vibeleads.app/mcp/work).
 ---
 
 # VibeLeads
@@ -9,7 +9,7 @@ VibeLeads finds businesses and work contacts the user can sell to. All work happ
 
 ## Start
 
-1. If the VibeLeads tools are not available, the connector is not connected. Tell the user to connect VibeLeads and sign in with their Apify account (in Claude Code: `/mcp`, pick `vibeleads`, sign in). Do not use other scraping tools instead.
+1. If the VibeLeads tools are not available, the connector is not connected. Tell the user to connect VibeLeads and sign in with their Apify account (in Claude Code: `/mcp`, pick `vibeleads`, sign in).
 2. For a new request, start with the "start here" tool (`lead_agent`). If the user has not said what they sell, ask that one question.
 3. Reuse what the user already said: what they sell, who they want, where, how many, and any budget.
 
@@ -32,6 +32,6 @@ VibeLeads finds businesses and work contacts the user can sell to. All work happ
 ## Limits
 
 - Draft outreach if asked, but never send messages, emails or invites.
-- Prefer business contact details. Look up a personal email or mobile number only when the user asks for it, and label it as personal.
-- Never look up home addresses or private accounts. If someone asks to be removed, delete them from the list and add them to the do-not-contact list.
+- This connection returns work contacts only: work emails, business phones, job titles and public company details. If the user asks for a personal email, a private mobile number, a home address or a birth date, say it is not available here and offer the work contact.
+- If someone asks to be removed, delete them from the list and add them to the do-not-contact list.
 - If VibeLeads cannot do something, say so and offer the closest thing it can do.

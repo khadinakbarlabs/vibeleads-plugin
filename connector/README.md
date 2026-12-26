@@ -1,9 +1,9 @@
 # VibeLeads connector plugin
 
-Find businesses and work contacts you can sell to, from your AI assistant. This plugin connects your assistant to the VibeLeads server, the same one behind the dashboard at [vibeleads.app](https://www.vibeleads.app).
+Find businesses and work contacts you can sell to, from your AI assistant. This plugin connects your assistant to the VibeLeads server behind the dashboard at [vibeleads.app](https://www.vibeleads.app), at an address that returns work contacts only.
 
 ```text
-https://www.vibeleads.app/mcp
+https://www.vibeleads.app/mcp/work
 ```
 
 ## What is inside
@@ -25,13 +25,13 @@ Sign in with your own Apify account in the browser. There is no key to copy.
 ## Data sources, legal basis and opt-out
 
 - **Where the data comes from:** public business pages (company websites, directories, maps listings, job posts, reviews, company registries and professional profiles) and contact look-up tools. All of it is collected by VibeLeads Actors that run on the user's own Apify account. This plugin holds no database of people.
-- **What a list can hold:** a person's name, job title, work email, work phone and profile link. A personal email or mobile number is looked up only when the user asks for it.
+- **What a list can hold:** a person's name, job title, work email, work phone and profile link. This plugin connects to an address that returns work contacts only: personal emails, private mobile numbers, home addresses and birth dates are not looked up and are taken out of results.
 - **Legal basis:** legitimate interest in business-to-business outreach (GDPR Article 6(1)(f)). The person who runs a search holds that list. They must have their own lawful reason to use it, keep requests minimal and follow the outreach rules that apply to them.
 - **Opt-out:** anyone listed can ask to be removed by emailing hello@khadinakbar.com with the name, business or address to remove. Because lists sit in each user's own account, users must also honour removal requests: delete the person from their lists and add them to their do-not-contact list so later searches skip them.
 
 ## What is sent where
 
-Your assistant sends your request to `www.vibeleads.app/mcp`, which runs the search in your own Apify account and returns the results. The plugin contains only text and images: no scripts, hooks or keys. Signing in gives VibeLeads access to your Apify account, and Apify's sign-in screen says so. The [privacy page](https://www.vibeleads.app/privacy) lists what is kept and for how long.
+Your assistant sends your request to `www.vibeleads.app/mcp/work`, which runs the search in your own Apify account and returns the results. The plugin contains only text and images: no scripts, hooks or keys. Signing in gives VibeLeads access to your Apify account, and Apify's sign-in screen says so. The [privacy page](https://www.vibeleads.app/privacy) lists what is kept and for how long.
 
 ## Cost and approval
 

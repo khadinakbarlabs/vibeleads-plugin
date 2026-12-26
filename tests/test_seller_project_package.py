@@ -23,4 +23,4 @@ class ConnectorPackageTest(unittest.TestCase):
                         self.assertIn(prefix + name, names)
                     self.assertFalse(any(name.endswith(".app.json") for name in names))
                     servers = json.loads(archive.read(prefix + "mcp.json"))["mcpServers"]
-                    self.assertEqual(servers["vibeleads"]["url"], "https://www.vibeleads.app/mcp")
+                    self.assertEqual(servers["vibeleads"]["url"], "https://www.vibeleads.app/mcp/work")
