@@ -111,7 +111,7 @@ For another desktop stdio client set the command to `npx` and the arguments to `
 
 The skills plugin is the backup when you cannot add the connector. It keeps the identifier `vibeleads-b2b@vibeleads-local` and the `plugin/` installation path. It adds research, lead-quality review and reporting skills. Its tagged ZIPs remain available. [B2B skills and install instructions](SKILLS-PLUGIN.md) · [Release downloads](https://github.com/khadinakbarlabs/vibeleads/releases/latest)
 
-Claude Code can also use this checkout’s project-level MCP entry. Choose either the plugin connection or the project connection to avoid registering the same server twice. To check the plugin files offline, run `node connector/tests/check-plugin.mjs`. The tools themselves come live from the server, so check the actions shown in your chat as well.
+Claude Code can also use this checkout’s project-level MCP entry. Choose either the plugin connection or the project connection to avoid registering the same server twice. To check the plugin files offline, run `node scripts/check-connector.mjs`. The tools themselves come live from the server, so check the actions shown in your chat as well.
 
 ## Run the web app
 

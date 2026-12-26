@@ -12,13 +12,14 @@ from validate_package import ROOT as SKILLS_ROOT
 
 REPO = SKILLS_ROOT.parent
 CONNECTOR = REPO / "connector"
+CONNECTOR_CHECK = REPO / "scripts/check-connector.mjs"
 
 
 def write_connector(output):
-    subprocess.run(["node", CONNECTOR / "tests/check-plugin.mjs"], check=True)
+    subprocess.run(["node", CONNECTOR_CHECK], check=True)
     names = [
-        "tests/check-plugin.mjs", "plugin.json", "mcp.json", ".mcp.json", ".claude-plugin/plugin.json",
-        ".claude-plugin/marketplace.json", ".codex-plugin/plugin.json", ".cursor-plugin/plugin.json", "LICENSE", "README.md",
+        "plugin.json", "mcp.json", ".mcp.json", ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json", ".claude-plugin/icon.png", ".codex-plugin/plugin.json", ".cursor-plugin/plugin.json", "LICENSE", "README.md",
     ]
     version = json.loads((CONNECTOR / "plugin.json").read_text())["version"]
     for pattern in ("assets/*.png", "skills/*/SKILL.md"):
@@ -47,7 +48,7 @@ def write_connector(output):
             with zipfile.ZipFile(path) as archive:
                 archive.extractall(scratch)
             root = Path(scratch) / prefix
-            subprocess.run(["node", "tests/check-plugin.mjs"], cwd=root, check=True)
+            subprocess.run(["node", CONNECTOR_CHECK, root], check=True)
         paths.append(path)
     return paths
 

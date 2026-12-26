@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Offline check of the VibeLeads connector plugin. No network. Run: node tests/check-plugin.mjs
+// Offline check of the VibeLeads connector plugin. No network. Run: node scripts/check-connector.mjs [plugin folder]
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = process.argv[2] ? resolve(process.argv[2]) : join(dirname(fileURLToPath(import.meta.url)), '..', 'connector');
 const URL = 'https://www.vibeleads.app/mcp';
 const CATEGORIES = ['Business & Operations', 'Communication', 'Creativity', 'Data & Analytics', 'Developer Tools', 'Education & Research', 'Entertainment', 'Finance', 'Healthcare', 'Other', 'Productivity', 'Scientific Research', 'Security', 'Travel'];
 const failures = [];
@@ -61,6 +61,16 @@ check(!('prompts' in (oa.review || {})), 'review.prompts is not an OpenAI field'
 check(!/charge|price|subscription|discount|promo/i.test(i.longDescription || ''), 'longDescription: no pricing or promotion wording');
 check(typeof oa.publication?.release_notes === 'string' && oa.publication.release_notes.length > 0, 'release_notes present');
 check(JSON.stringify(manifests.codex.interface) === JSON.stringify(i), '.codex-plugin interface must match plugin.json');
+
+// Claude directory: text and images only, icon in place, data statement in the README.
+const ALLOWED = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
+const files = readdirSync(ROOT, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => f.name);
+for (const f of files) check(ALLOWED.test(f) || f === 'LICENSE', `${f}: file type not accepted by the Claude directory`);
+check(existsSync(join(ROOT, '.claude-plugin/icon.png')), '.claude-plugin/icon.png missing');
+check(/^https:\/\//.test(manifests.claude.privacyPolicyUrl || ''), 'claude: privacyPolicyUrl must be https');
+const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+for (const part of ['Where the data comes from', 'Legal basis', 'Opt-out']) check(readme.includes(`**${part}:**`), `README: ${part} missing`);
+check(!readme.includes('](../'), 'README: link leaves the plugin folder');
 
 // Skills: frontmatter, no old Apify-hosted call shapes.
 const skills = readdirSync(join(ROOT, 'skills'));

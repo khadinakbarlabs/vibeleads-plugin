@@ -1,8 +1,8 @@
 {
   "name": "vibeleads",
   "displayName": "VibeLeads",
-  "version": "2.0.0",
-  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account. Shows the maximum charge first and starts paid steps only after your yes.",
+  "version": "2.0.1",
+  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account. Shows the most a search can cost and asks first; very small steps can run by themselves within a limit you can turn off.",
   "author": {
     "name": "Khadin Akbar",
     "url": "https://www.vibeleads.app"
