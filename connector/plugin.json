@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vibeleads",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account and shows you the plan before a search starts.",
   "author": {
     "name": "Khadin Akbar",
@@ -52,7 +52,7 @@
             {
               "description": "Plan a lead search from a seller role. The assistant asks short questions if needed, then shows a plan and starts nothing.",
               "prompt": "I am a web designer. Find me 5 leads: dentists in Austin, TX.",
-              "tools_triggered": "lead_agent, plan_lead_search",
+              "tools_triggered": "plan_lead_search",
               "expected_behavior": "Shows a search plan (audience dentists, location Austin TX, 5 leads, the most it can cost on the Apify account) and asks the user to confirm. No search is started."
             },
             {
@@ -65,7 +65,7 @@
               "description": "Export the last search as a CSV file.",
               "prompt": "Export my last search as a CSV.",
               "tools_triggered": "list_my_searches, export_leads",
-              "expected_behavior": "Finds the most recent search and returns a CSV download link with the saved leads."
+              "expected_behavior": "Finds the most recent search and returns the saved leads as CSV text."
             },
             {
               "description": "Record outcomes on saved leads.",
@@ -99,7 +99,7 @@
         "commerce_description": "VibeLeads does not sell products or take payments in ChatGPT. Searches run on the user's own Apify account."
       },
       "publication": {
-        "release_notes": "Version 2.0.2: connects to the VibeLeads address that returns work contacts only (vibeleads.app/mcp/work). Sign in once with your Apify account. Tools are served live, so new VibeLeads tools appear without updating the plugin. Paid steps show the maximum charge and wait for your yes."
+        "release_notes": "Version 2.1.0: connects to the VibeLeads address that returns work contacts only (vibeleads.app/mcp). Sign in once with your Apify account. Tools are served live, so new VibeLeads tools appear without updating the plugin. Paid steps show the maximum charge and wait for your yes."
       }
     }
   }

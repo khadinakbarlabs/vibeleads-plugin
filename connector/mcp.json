@@ -3,7 +3,7 @@
   "mcpServers": {
     "vibeleads": {
       "type": "streamable-http",
-      "url": "https://www.vibeleads.app/mcp/work"
+      "url": "https://www.vibeleads.app/mcp"
     }
   }
 }

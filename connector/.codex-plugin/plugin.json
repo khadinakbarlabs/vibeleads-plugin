@@ -1,6 +1,6 @@
 {
   "name": "vibeleads",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account and shows you the plan before a search starts.",
   "author": {
     "name": "Khadin Akbar",
