@@ -1,12 +1,13 @@
 ---
 name: b2b-prospecting
-description: Discover B2B companies and public professional roles, then qualify accounts against industry, geography, company size, and an evidenced business need. Use for account and decision-maker lists.
+description: Discovers B2B companies and public professional roles, then qualifies accounts against industry, geography, company size, and an evidenced business need. Use for account and decision-maker lists.
 ---
 
 # B2B Prospecting
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guide: [b2b companies and contacts](../lead-engine/references/sources/b2b-companies-and-contacts.md). Read the live input before a run.
 
 Read [B2B playbook](references/playbook.md). Use account-first discovery: firmographic fit → company/domain resolution → public professional roles → buying committee → contactability. Distinguish account grain from contact grain; several useful contacts at one company are not duplicates.
 

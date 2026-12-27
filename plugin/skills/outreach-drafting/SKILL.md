@@ -1,6 +1,6 @@
 ---
 name: outreach-drafting
-description: Draft relevant B2B outreach using a qualified account’s evidence, the offer, and a public business contact route. Use for personalized openings, first-touch emails, or a short follow-up sequence.
+description: Drafts relevant B2B outreach using a qualified account’s evidence, the offer, and a public business contact route. Use for personalized openings, first-touch emails, or a short follow-up sequence.
 ---
 
 # Outreach Drafting

@@ -1,6 +1,6 @@
 ---
 name: ideal-customer-profile
-description: Define a B2B ICP, observable buying signals, territory, exclusions, and a practical offer-to-problem map before prospecting. Use when the target audience is vague or a lead search needs sharper criteria.
+description: Defines a B2B ICP, observable buying signals, territory, exclusions, and a practical offer-to-problem map before prospecting. Use when the target audience is vague or a lead search needs sharper criteria.
 ---
 
 # Ideal Customer Profile
@@ -8,7 +8,7 @@ description: Define a B2B ICP, observable buying signals, territory, exclusions,
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
 
-Read the shared operating contract and prospecting framework. Inspect user-provided product/offer/customer context. Translate what is sold into a business outcome, who experiences the problem, who influences the purchase, and an observable reason to investigate now.
+Read the [prospecting framework](../lead-engine/references/prospecting-framework.md). Inspect user-provided product/offer/customer context. Translate what is sold into a business outcome, who experiences the problem, who influences the purchase, and an observable reason to investigate now.
 
 Use [business-context](../business-context/SKILL.md) to reuse the scoped brief and research supplied websites/documents before asking. Current explicit corrections win; earlier hypotheses remain hypotheses. Deliberate feedback can refine a segment without authorizing new spend/source scope.
 

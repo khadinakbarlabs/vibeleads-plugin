@@ -1,12 +1,13 @@
 ---
 name: review-opportunities
-description: Research public software, agency, and business reviews for evidenced service gaps or replacement opportunities. Use for G2, Capterra, Clutch, Trustpilot, or reputation-led prospecting.
+description: Researches public software, agency, and business reviews for evidenced service gaps or replacement opportunities. Use for G2, Capterra, Clutch, Trustpilot, or reputation-led prospecting.
 ---
 
 # Review Opportunities
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guide: [reviews and directories](../lead-engine/references/sources/reviews-and-directories.md). Read the live input before a run.
 
 Read [review playbook](references/playbook.md). Choose whether prospects are vendors needing reputation/service help or business users expressing a problem. Keep those entities separate. Use review date, product/vendor URL and exact relevant theme; star ratings alone are insufficient.
 

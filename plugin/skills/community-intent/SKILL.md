@@ -1,12 +1,13 @@
 ---
 name: community-intent
-description: Find public business problem, demand, and discussion signals and connect them to relevant companies. Use for first customers, design partners, community research, or problem-led prospecting.
+description: Finds public business problem, demand, and discussion signals and connects them to relevant companies. Use for first customers, design partners, community research, or problem-led prospecting.
 ---
 
 # Community Intent
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guide: [community and intent](../lead-engine/references/sources/community-and-intent.md). Read the live input before a run.
 
 Read [community playbook](references/playbook.md). Start with the exact pain, product category and time window. Search public permitted posts/comments and keep the original date/URL and relevant observation. Distinguish asking for advice, exploring alternatives, actual purchasing requests and unrelated chatter.
 

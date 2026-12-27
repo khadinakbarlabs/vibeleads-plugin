@@ -1,12 +1,13 @@
 ---
 name: commerce-prospecting
-description: Find merchant, supplier, importer, and public tender prospects and qualify them against a B2B offer. Use for ecommerce agencies, wholesale partnerships, supplier discovery, or procurement opportunities.
+description: Finds merchant, supplier, importer, and public tender prospects and qualifies them against a B2B offer. Use for ecommerce agencies, wholesale partnerships, supplier discovery, or procurement opportunities.
 ---
 
 # Commerce Prospecting
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guides: [ecommerce sellers](../lead-engine/references/sources/ecommerce-sellers.md) and [suppliers and tenders](../lead-engine/references/sources/suppliers-and-tenders.md). Read the live input before a run.
 
 Read [commerce playbook](references/playbook.md). Choose merchant, supplier/importer or procurement motion. Product listings discover sellers but are not automatically company accounts. Resolve seller/store identity and official business contact route.
 

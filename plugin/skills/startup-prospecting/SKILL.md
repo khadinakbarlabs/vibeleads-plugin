@@ -1,12 +1,13 @@
 ---
 name: startup-prospecting
-description: Find startup, SaaS, launch, and software ecosystem prospects from relevant directories, then verify company identity and business fit. Use for Product Hunt, YC, app marketplace, or startup leads.
+description: Finds startup, SaaS, launch, and software ecosystem prospects from relevant directories, then verifies company identity and business fit. Use for Product Hunt, YC, app marketplace, or startup leads.
 ---
 
 # Startup Prospecting
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guide: [startups and software](../lead-engine/references/sources/startups-and-software.md). Read the live input before a run.
 
 Read [startup playbook](references/playbook.md). Choose discovery surface by the offer: recent launches, YC companies, Shopify apps, Salesforce apps or acquired businesses. Topic/launch activity is discovery evidence; votes and launch rank are not revenue or funding.
 

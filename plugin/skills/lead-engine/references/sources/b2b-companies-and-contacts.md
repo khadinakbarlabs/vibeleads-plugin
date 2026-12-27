@@ -1,353 +1,140 @@
 # B2B companies and contacts source guide
 
-Read the relevant prospecting playbook and shared operating contract. Source titles/IDs do not establish data-use rights. “Verified” means metadata/input schema verified on 2026-10-05, not lead quality or runtime health. Before a run, read the live input schema and pricing with `apify actors info <exact-id> --input`; this page is a routing summary, not a ready-to-run request.
+Purpose, required input and care points for each Actor, checked 2026-12-27 against public metadata. Apply the [contact-use gate](../contact-use.md) and [source access gate](../access-safety.md) first, then read the live input and price with `apify actors info <exact-id> --input` before a run.
 
-Apply the [qualified business/contact-use gate](../contact-use.md) and the [source access gate](../access-safety.md). Provider result bounds are not recommended audience sizes. Fields marked **contact stage** stay disabled during discovery; enable one only for named qualified businesses under the contact-use gate. Fields marked **not used** are network/access controls VibeLeads does not set.
+- **Contact and detail switches:** during discovery, set every switch that collects people, emails or phones to false, including those marked “on by default”. Turn one on only for named, qualified businesses under the contact-use gate. Plain detail, such as an event page or a full job text, may be used when the request needs it and the price allows it.
+- **Leave alone** settings are not filled in by VibeLeads. Proxy settings stay at the Actor's default and are never changed to get past a refusal. Keys, webhooks and personal-data options stay empty or off. Set a fallback or address-guessing setting to off or none if it is on by default; if that is not possible, use another Actor.
+- Check the actual output rows before mapping them. Summary and error rows are not leads.
 
-For every route: verify actual output rows before mapping; preserve company identity, source URL, collection date, contact state and evidence; summary/error rows are not leads.
+## Contents
+
+- [b2b-lead-finder-enrichment](#b2b-lead-finder-enrichment)
+- [universal-lead-finder](#universal-lead-finder)
+- [lead-finder-pro](#lead-finder-pro)
+- [linkedin-company-search-scraper](#linkedin-company-search-scraper)
+- [linkedin-company-profile-scraper](#linkedin-company-profile-scraper)
+- [linkedin-company-by-domain-scraper](#linkedin-company-by-domain-scraper)
+- [linkedin-company-finder-from-website](#linkedin-company-finder-from-website)
+- [linkedin-people-search-scraper](#linkedin-people-search-scraper)
+- [linkedin-profile-details-scraper](#linkedin-profile-details-scraper)
+- [linkedin-company-employee-scraper](#linkedin-company-employee-scraper)
+- [dnb-companies-scraper](#dnb-companies-scraper)
+- [apollo-alternative](#apollo-alternative)
+- [snov-io-alternative](#snov-io-alternative)
 
 ## b2b-lead-finder-enrichment
 
-`khadinakbar/b2b-lead-finder-enrichment` · ID `hUKhKQ3mQGtYSfct3` · build 1.0.28 · required: mode-specific (check live schema).
+`khadinakbar/b2b-lead-finder-enrichment` · [Store page](https://apify.com/khadinakbar/b2b-lead-finder-enrichment)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `searchQueries` | array | Batch search queries (agency / multi-city mode) |
-| `searchQuery` | string | Business type / industry |
-| `location` | string | Location (city, state, or country) |
-| `maxResults` | integer (min 1; max 1000) | Maximum number of leads to return |
-| `enableEnrichment` | boolean | Enable email enrichment (crawl business websites) **contact stage** |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Get a CRM-ready B2B lead file from Google Maps: business name, phone, address, rating, website and up to 3 ranked emails per business with a mail-server check.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `enableEnrichment`.
 
 ## universal-lead-finder
 
-`khadinakbar/universal-lead-finder` · ID `qTbWrJckpXQaUe83d` · build 1.0.24 · required: mode-specific (check live schema).
-Find B2B leads with emails, phones, and social profiles. Use only permitted direct/public or licensed API access verified against the actual build. Stop on access denial or rate limits; see the source access gate.
+`khadinakbar/universal-lead-finder` · [Store page](https://apify.com/khadinakbar/universal-lead-finder)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `searchQuery` | string | Search Query |
-| `location` | string | Location (optional) |
-| `startUrls` | array | Website URLs (direct mode) |
-| `maxResults` | integer (min 1; max 1000) | Max Results |
-| `crawlWebsites` | boolean | Enrich with website data (emails & social) |
-| `includeSubpages` | boolean | Crawl contact/about subpages |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Find B2B leads for any niche and location through Google search and a website crawl, with business name, emails, phones, social links and a lead score.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `crawlWebsites` (on by default), `includeSubpages` (on by default), `findOwnerName` (on by default).
+- Leave alone: `proxyConfiguration`.
 
 ## lead-finder-pro
 
-`khadinakbar/lead-finder-pro` · ID `YXDqLHgkNFKNxyYpo` · build 1.1.4 · required: `searchQueries`.
-Find public business websites for one or more B2B searches, then optionally collect contact routes displayed on their homepages.
+`khadinakbar/lead-finder-pro` · [Store page](https://apify.com/khadinakbar/lead-finder-pro)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `searchQueries` | array | Business search terms |
-| `location` | string | Location |
-| `maxResults` | integer (min 1; max 100) | Maximum unique business leads |
-| `enrichContacts` | boolean | Collect homepage contact routes **contact stage** |
-| `includeDirectories` | boolean | Include directory and social results |
-| `excludeDomains` | array | Domains to exclude |
+Find scored public-business leads from Google organic results, with transparent source links and website-found contact routes.
+
+- Required input: `searchQueries`.
+- Contact and detail switches: `enrichContacts` (on by default).
 
 ## linkedin-company-search-scraper
 
-`khadinakbar/linkedin-company-search-scraper` · ID `EmXJMBaKn5SccxM9x` · build 0.2.2 · required: mode-specific (check live schema).
+`khadinakbar/linkedin-company-search-scraper` · [Store page](https://apify.com/khadinakbar/linkedin-company-search-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `keywords` | string | Keywords |
-| `industry` | string | Industry |
-| `location` | string | Location |
-| `country` | string | Country |
-| `maxResults` | integer (min 1; max 500) | Max companies |
-| `enrich` | boolean | Deep enrich each company **contact stage** |
+Find LinkedIn companies by keyword, industry, size and location. Free match count, many searches per run, watch mode for new companies, similar companies, and optional details: exact headcount, website, founded year and head office.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `enrich`.
 
 ## linkedin-company-profile-scraper
 
-`khadinakbar/linkedin-company-profile-scraper` · ID `gn2BKbv4n9GIexJKQ` · build 0.1.4 · required: `companyUrls`.
+`khadinakbar/linkedin-company-profile-scraper` · [Store page](https://apify.com/khadinakbar/linkedin-company-profile-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `companyUrls` | array | LinkedIn companies |
-| `maxCompanies` | integer (min 1; max 1000) | Maximum companies |
-| `includeSimilarCompanies` | boolean | Include similar companies |
-| `includeEmployeesSample` | boolean | Include sample employees **contact stage** |
-| `maxEmployeesSample` | integer (min 1; max 100) | Max sample employees **contact stage** |
-| `includeRawData` | boolean | Include raw response data |
+Scrape public LinkedIn company profiles. Returns company name, industry, size, location, website, description, and employee signals.
 
-## linkedin-company-details-scraper
-
-`khadinakbar/linkedin-company-details-scraper` · ID `VhnNYP5gZkMlC9n35` · build 0.1.9 · required: `companyUrls`.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `companyUrls` | array | LinkedIn company URLs or slugs |
-| `includePosts` | boolean | Include recent company posts |
-| `maxCompanies` | integer (min 1; max 1000) | Max companies |
+- Required input: `companyUrls`.
+- Contact and detail switches: `includeEmployeesSample`.
 
 ## linkedin-company-by-domain-scraper
 
-`khadinakbar/linkedin-company-by-domain-scraper` · ID `rIx5BxFR9Pxvbe4wX` · build 0.1.9 · required: `domains`.
-Paste company domains or homepage URLs to resolve each one to its public LinkedIn company page.
+`khadinakbar/linkedin-company-by-domain-scraper` · [Store page](https://apify.com/khadinakbar/linkedin-company-by-domain-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `domains` | array | Company domains or URLs |
-| `maxResultsPerDomain` | integer (min 1; max 5) | Max LinkedIn matches per domain |
-| `includeSerpEvidence` | boolean | Include SERP evidence |
-| `minConfidence` | number (min 0; max 1) | Minimum confidence threshold |
+Turn company websites into their public LinkedIn company pages, each with a match score and where it was found. Optional industry, size, headquarters and followers.
+
+- Required input: `domains`.
 
 ## linkedin-company-finder-from-website
 
-`khadinakbar/linkedin-company-finder-from-website` · ID `rs9pkKCfDcdihqtWS` · build 0.1.3 · required: `websites`.
-Paste company website URLs or domains to resolve each one to its public LinkedIn company page. One row per website: found with URL/slug/name/confidence, or a free CLEAR row when there is no public match.
+`khadinakbar/linkedin-company-finder-from-website` · [Store page](https://apify.com/khadinakbar/linkedin-company-finder-from-website)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `websites` | array | Company websites or domains |
-| `maxItems` | integer (min 1; max 100) | Max found companies |
-| `minConfidence` | integer (min 40; max 95) | Minimum match confidence |
-| `enrichCompany` | boolean | Enrich matched companies **contact stage** |
-| `maxConcurrency` | integer (min 1; max 5) | Max concurrency |
+Find public LinkedIn company pages from website URLs or domains, with the page URL, company name and match confidence.
+
+- Required input: `websites`.
+- Contact and detail switches: `enrichCompany`.
 
 ## linkedin-people-search-scraper
 
-`khadinakbar/linkedin-people-search-scraper` · ID `S6dSWuZpECzcBhWIc` · build 0.1.13 · required: mode-specific (check live schema).
+`khadinakbar/linkedin-people-search-scraper` · [Store page](https://apify.com/khadinakbar/linkedin-people-search-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `jobTitle` | string | Job title |
-| `location` | string | Location |
-| `currentCompany` | string | Company |
-| `school` | string | School / university |
-| `keywords` | string | Free-text keywords |
-| `profileUrls` | array | Direct profile URLs (skip search) **contact stage** |
-| `enrichProfiles` | boolean | Deep profile enrichment **contact stage** |
-| `maxResults` | integer (min 1; max 500) | Max results |
-| `resultsRegion` | string | Google region |
+Find public LinkedIn people by job title, company, school, location or keywords, one row per person with name, headline, company and profile URL. Optional enrichment adds About, work history and follower count.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `enrichProfiles` (on by default), `includeEmail`.
 
 ## linkedin-profile-details-scraper
 
-`khadinakbar/linkedin-profile-details-scraper` · ID `96FrUYrH0Zm6SU9K5` · build 0.1.4 · required: `profileUrls`.
+`khadinakbar/linkedin-profile-details-scraper` · [Store page](https://apify.com/khadinakbar/linkedin-profile-details-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `profileUrls` | array | LinkedIn profile URLs or handles **contact stage** |
-| `maxProfiles` | integer (min 1; max 1000) | Max profiles **contact stage** |
-| `outputMode` | string (one of full, compact) | Output detail level |
-| `includeRawData` | boolean | Include raw response payload |
+Read public LinkedIn profile details from a profile URL or handle: name, About, location, current company, dated jobs and education.
+
+- Required input: `profileUrls`.
 
 ## linkedin-company-employee-scraper
 
-`khadinakbar/linkedin-company-employee-scraper` · ID `10OSHG9C9mP30WFrN` · build 0.3.8 · required: `companyUrls`.
-Scrape visible LinkedIn company employees from company URLs. Use this actor for account mapping, recruiting research, lead sourcing, and profile-URL seed lists. Do not use it for private LinkedIn data, guaranteed complet
+`khadinakbar/linkedin-company-employee-scraper` · [Store page](https://apify.com/khadinakbar/linkedin-company-employee-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `companyUrls` | array | LinkedIn company URLs |
-| `maxEmployees` | integer (min 1; max 2500) | Max employees **contact stage** |
-| `maxEmployeesPerCompany` | integer (min 1; max 1000) | Max employees per company **contact stage** |
-| `mode` | string (one of auto, publicSearch, linkedinPeopleTab) | Scrape mode |
-| `searchQuery` | string | Search query |
-| `jobTitles` | array | Job title filters |
-| `locations` | array | Location filters |
-| `includeProfileDetails` | boolean | Visit profile detail pages **not used** |
-| `maxConcurrency` | integer (min 1; max 5) | Max concurrency |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Get employees of LinkedIn companies from a company URL or just the company name: profile URL, name, headline, title and location, each graded for current-employer confidence with the matched title/location filters.
 
-## linkedin-sales-navigator-scraper
-
-`khadinakbar/linkedin-sales-navigator-scraper` · ID `VsSYUBBqsszsxMntS` · build 0.1.8 · required: mode-specific (check live schema).
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `salesNavigatorUrl` | string | Sales Navigator search URL |
-| `jobTitle` | string | Job title |
-| `location` | string | Location |
-| `currentCompany` | string | Company |
-| `school` | string | School / university |
-| `keywords` | string | Free-text keywords |
-| `profileUrls` | array | Direct profile URLs (enrich a lead list) **contact stage** |
-| `enrichProfiles` | boolean | Deep profile enrichment **contact stage** |
-| `maxResults` | integer (min 1; max 500) | Max leads |
-| `resultsRegion` | string | Google region |
-| `preferProvider` | string (one of scrapecreators, sociavault) | Primary data provider |
-
-## linkedin-sales-account-scraper
-
-`khadinakbar/linkedin-sales-account-scraper` · ID `52YUfbphiN2IesXUi` · build 0.1.3 · required: mode-specific (check live schema).
-Turn a LinkedIn Sales Navigator account (company) search into public LinkedIn company records. Paste an SN account-search URL, public company URLs, or industry/location filters. Returns name, LinkedIn URL, industry, size
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `salesNavigatorUrl` | string | Sales Navigator account search URL |
-| `industry` | string | Industry |
-| `location` | string | Headquarters / location |
-| `companyName` | string | Company name |
-| `keywords` | string | Free-text keywords |
-| `companyUrls` | array | Direct company URLs |
-| `enrichAccounts` | boolean | Deep company enrichment **contact stage** |
-| `maxResults` | integer (min 1; max 250) | Max accounts |
-| `resultsRegion` | string | Google region |
+- Required input: `companyUrls`.
+- Leave alone: `includeProfileDetails`, `proxyConfiguration`, `deriveEmails`.
 
 ## dnb-companies-scraper
 
-`khadinakbar/dnb-companies-scraper` · ID `QYoGBoZGWKtsoTJCB` · build 0.2.4 · required: mode-specific (check live schema).
+`khadinakbar/dnb-companies-scraper` · [Store page](https://apify.com/khadinakbar/dnb-companies-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `startUrls` | array | D&B directory URLs |
-| `industryPath` | string | Industry path (search mode) |
-| `countryIsoCode` | string | Country (2-letter ISO) |
-| `regionName` | string | Region / state (search mode) |
-| `maxResults` | integer (min 1; max 1000) | Max companies |
-| `enrichDetails` | boolean | Enrich with full company profile **contact stage** |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape Dun & Bradstreet business directory companies — firmographics, DUNS, revenue, address, NAICS industries.
 
-## companies-house-uk-scraper
-
-`khadinakbar/companies-house-uk-scraper` · ID `IRRvAn8X2ll9zTIgh` · build 0.2.4 · required: mode-specific (check live schema).
-Look up UK Companies House companies, directors (officers), and persons with significant control (PSCs) through the official Public Data API. Pass company numbers, company names, officer names, or Companies House URLs. N
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `companyNumbers` | array | Company numbers |
-| `companyNames` | array | Company names / search queries |
-| `searchQueries` | array | Alias: search queries |
-| `officerNames` | array | Officer / director names |
-| `companyUrls` | array | Companies House URLs |
-| `includeOfficers` | boolean | Include directors / officers |
-| `includePscs` | boolean | Include PSCs |
-| `includeResignedOfficers` | boolean | Include resigned officers |
-| `includeCeasedPscs` | boolean | Include ceased PSCs |
-| `emitOfficerLeadRows` | boolean | Emit flat officer lead rows |
-| `maxResults` | integer (min 1; max 100) | Max company results |
-| `maxSearchResultsPerQuery` | integer (min 1; max 20) | Max search hits per query |
-| `maxConcurrency` | integer (min 1; max 5) | Max concurrency |
-| `companiesHouseApiKey` | string | Leave empty; VibeLeads never supplies keys **not used** |
+- Required input: depends on the mode; check the live input.
 
 ## apollo-alternative
 
-`khadinakbar/apollo-alternative` · ID `7chyRbD6rRl5uSvid` · build 0.1.9 · required: mode-specific (check live schema).
-Find public LinkedIn profiles through a bounded web-search workflow. VibeLeads scope: qualify companies first. Optional contact extraction stays disabled in discovery; enable only a reviewed, relevant contact stage for n
-Independently supplied alternative, not licensed access to the named vendor database or an official integration. Attribute its actual source accurately.
+`khadinakbar/apollo-alternative` · [Store page](https://apify.com/khadinakbar/apollo-alternative)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `jobTitles` | array | Job titles |
-| `keywords` | array | Role or expertise keywords |
-| `companyNames` | array | Companies |
-| `industry` | string | Industry keyword |
-| `location` | string | Location keyword |
-| `country` | string | Search country |
-| `maxResults` | integer (min 1; max 100) | Maximum prospects |
+Find public B2B prospects from role, company, industry, and location queries. Export LinkedIn profile URLs, headlines, source queries, ranks, and timestamps to build a source-linked prospect-review list.
 
-## zoominfo-alternative
-
-`khadinakbar/zoominfo-alternative` · ID `Y6fgJKtKB3iDq1wbO` · build 0.1.12 · required: `companies`.
-Enrich a caller-supplied list of company domains from each company’s public website. VibeLeads scope: qualify companies first. Optional contact extraction stays disabled in discovery; enable only a reviewed, relevant con
-Independently supplied alternative, not licensed access to the named vendor database or an official integration. Attribute its actual source accurately.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `companies` | array | Companies to enrich |
-| `maxCompanies` | integer (min 1; max 100) | Maximum companies to process |
-| `maxPagesPerCompany` | integer (min 1; max 3) | Maximum public pages per company |
-| `includePublishedContacts` | boolean | Include website-published contacts **contact stage** |
-| `includeTechnologySignals` | boolean | Include technology signals |
-| `requestTimeoutSecs` | integer (min 5; max 60) | Request timeout in seconds |
-| `useApifyUnblockerFallback` | boolean | Restricted access control **not used** |
-| `preferApifyUnblocker` | boolean | Restricted access control **not used** |
-
-## rocketreach-alternative
-
-`khadinakbar/rocketreach-alternative` · ID `kFR5TDChnXFhWBRu0` · build 0.2.8 · required: mode-specific (check live schema).
-Find or validate work email for known B2B contacts, or search public professional profiles by an explicit professional query. Work-email routes use EmailListVerify; public-profile search uses HarvestAPI and returns only 
-Independently supplied alternative, not licensed access to the named vendor database or an official integration. Attribute its actual source accurately.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `operation` | string (one of work_email_enrichment, public_profile_search) | Operation |
-| `contacts` | array | Known B2B contacts **contact stage** |
-| `publicProfileSearch` | object | Public professional-profile search **contact stage** |
-| `maxProfiles` | integer (min 1; max 25) | Maximum public profiles **contact stage** |
-| `enrichmentMode` | string (one of find_and_verify, verify_supplied_email, candidate_only) | Enrichment mode **contact stage** |
-| `fallbackPolicy` | string (one of strict, dns_candidate) | Restricted access control **not used** |
-| `maxResults` | integer (min 1; max 200) | Maximum contact enrichments |
-| `maxCandidatesPerContact` | integer (min 1; max 5) | Maximum candidates per contact **not used** |
-| `includeMxValidatedCandidates` | boolean | Include MX-valid email candidates **not used** |
-
-## clearbit-alternative
-
-`khadinakbar/clearbit-alternative` · ID `SDthf1Y3UTZJYbtfr` · build 1.0.6 · required: `companies`.
-Enrich a caller-supplied domain list from each company’s public website. VibeLeads scope: qualify companies first. Optional contact extraction stays disabled in discovery; enable only a reviewed, relevant contact stage f
-Independently supplied alternative, not licensed access to the named vendor database or an official integration. Attribute its actual source accurately.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `companies` | array | Companies to enrich |
-| `maxCompanies` | integer (min 1; max 100) | Maximum companies to process |
-| `maxPagesPerCompany` | integer (min 1; max 4) | Maximum public pages per company |
-| `includePublishedContacts` | boolean | Include website-published business contacts **contact stage** |
-| `includeTechnologySignals` | boolean | Include observed technology signals |
-| `useProxyFallback` | boolean | Restricted access control **not used** |
-| `requestTimeoutSecs` | integer (min 5; max 40) | Per-page request timeout seconds |
-
-## lusha-alternative
-
-`khadinakbar/lusha-alternative` · ID `n7oPOKjLe1OLcfC5Q` · build 0.1.5 · required: `contacts`.
-Check a caller-supplied list of known B2B people against public pages owned by their supplied employer domain. The Actor returns only reviewable public-page evidence and never searches a proprietary people database, gues
-Independently supplied alternative, not licensed access to the named vendor database or an official integration. Attribute its actual source accurately.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `contacts` | array | Known B2B contacts **contact stage** |
-| `maxContacts` | integer (min 1; max 25) | Maximum contacts to process **contact stage** |
-| `maxPagesPerContact` | integer (min 1; max 3) | Maximum public pages per contact **contact stage** |
-| `requestTimeoutSecs` | integer (min 5; max 20) | Request timeout in seconds |
-| `responseFormat` | string (one of detailed, concise) | Response detail |
-| `useApifyUnblockerFallback` | boolean | Restricted access control **not used** |
-
-## cognism-alternative
-
-`khadinakbar/cognism-alternative` · ID `3vN9tAAV1lCR8vorN` · build 0.8.3 · required: `accounts`.
-Research caller-supplied company domains through a small set of public company-owned pages. Returns public account context, visibly published business emails, source URLs, and explicit collection outcomes; it does not ac
-Independently supplied alternative, not licensed access to the named vendor database or an official integration. Attribute its actual source accurately.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `accounts` | array | Known B2B accounts |
-| `maxAccounts` | integer (min 1; max 20) | Maximum accounts to process |
-| `maxPagesPerAccount` | integer (min 1; max 5) | Maximum public pages per account |
-| `requestTimeoutSecs` | integer (min 5; max 30) | Per-page request timeout |
-| `useApifyUnblockerFallback` | boolean | Restricted access control **not used** |
-| `preferApifyUnblocker` | boolean | Restricted access control **not used** |
-
-## seamless-ai-alternative
-
-`khadinakbar/seamless-ai-alternative` · ID `wptNZi3zSlTeqJTfx` · build 0.1.7 · required: `contacts`.
-Provide people you already know and their company domains. The Actor only reads public company pages; it does not search private contact databases or infer email addresses.
-Independently supplied alternative, not licensed access to the named vendor database or an official integration. Attribute its actual source accurately.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `contacts` | array | Known contacts and company domains **contact stage** |
-| `maxContacts` | integer (min 1; max 25) | Maximum contacts to process **contact stage** |
-| `maxPagesPerContact` | integer (min 1; max 4) | Maximum public pages per contact **contact stage** |
-| `requestTimeoutSecs` | integer (min 5; max 45) | Per-page request timeout (seconds) |
-| `useApifyUnblockerFallback` | boolean | Restricted access control **not used** |
-| `preferApifyUnblocker` | boolean | Restricted access control **not used** |
+- Required input: depends on the mode; check the live input.
+- Independent Actor. Not access to, or affiliated with, the vendor in its name.
 
 ## snov-io-alternative
 
-`khadinakbar/snov-io-alternative` · ID `8WS1icazgH7IGOhK7` · build 0.1.7 · required: `targets`.
-Research company domains you are authorized to contact. The Actor returns only visibly published business emails with source URLs and never guesses addresses or checks private databases.
-Independently supplied alternative, not licensed access to the named vendor database or an official integration. Attribute its actual source accurately.
+`khadinakbar/snov-io-alternative` · [Store page](https://apify.com/khadinakbar/snov-io-alternative)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `targets` | array | Company domains to research |
-| `maxTargets` | integer (min 1; max 25) | Maximum domains to process |
-| `maxPagesPerTarget` | integer (min 1; max 5) | Maximum same-site pages per domain |
-| `requestTimeoutSecs` | integer (min 5; max 45) | Per-page request timeout in seconds |
-| `useApifyUnblockerFallback` | boolean | Restricted access control **not used** |
-| `preferApifyUnblocker` | boolean | Restricted access control **not used** |
+Find business emails published on company websites, up to 1,000 sites per run. Every email comes with its exact source page, time, role or personal label and confidence. Nothing is guessed.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `onlyNewEmails`, `includePhonesAndSocials`.
+- Leave alone: `useFallbackRoutes` (on by default).
+- Independent Actor. Not access to, or affiliated with, the vendor in its name.

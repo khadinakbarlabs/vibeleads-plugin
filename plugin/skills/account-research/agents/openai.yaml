@@ -1,4 +1,4 @@
 interface:
   display_name: "Account Research"
-  short_description: "Research and qualify relevant business prospects"
+  short_description: "Research one B2B account in depth"
   default_prompt: "Use $account-research to help with my B2B prospecting workflow."

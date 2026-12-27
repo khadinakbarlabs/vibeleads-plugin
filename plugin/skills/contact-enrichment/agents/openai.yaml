@@ -1,4 +1,4 @@
 interface:
   display_name: "Contact Enrichment"
-  short_description: "Research and qualify relevant business prospects"
+  short_description: "Find published business contacts"
   default_prompt: "Use $contact-enrichment to help with my B2B prospecting workflow."

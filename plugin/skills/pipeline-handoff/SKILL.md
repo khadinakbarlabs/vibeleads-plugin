@@ -1,6 +1,6 @@
 ---
 name: pipeline-handoff
-description: Prepare a prospecting handoff, CRM field mapping, source-quality report, or measurable pipeline experiment. Use after lead qualification, for import files, or for comparing lead-source performance.
+description: Prepares a prospecting handoff, CRM field mapping, source-quality report, or measurable pipeline experiment. Use after lead qualification, for import files, or for comparing lead-source performance.
 ---
 
 # Pipeline Handoff

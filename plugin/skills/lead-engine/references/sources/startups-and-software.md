@@ -1,141 +1,89 @@
 # Startups and software source guide
 
-Read the relevant prospecting playbook and shared operating contract. Source titles/IDs do not establish data-use rights. “Verified” means metadata/input schema verified on 2026-10-05, not lead quality or runtime health. Before a run, read the live input schema and pricing with `apify actors info <exact-id> --input`; this page is a routing summary, not a ready-to-run request.
+Purpose, required input and care points for each Actor, checked 2026-12-27 against public metadata. Apply the [contact-use gate](../contact-use.md) and [source access gate](../access-safety.md) first, then read the live input and price with `apify actors info <exact-id> --input` before a run.
 
-Apply the [qualified business/contact-use gate](../contact-use.md) and the [source access gate](../access-safety.md). Provider result bounds are not recommended audience sizes. Fields marked **contact stage** stay disabled during discovery; enable one only for named qualified businesses under the contact-use gate. Fields marked **not used** are network/access controls VibeLeads does not set.
+- **Contact and detail switches:** during discovery, set every switch that collects people, emails or phones to false, including those marked “on by default”. Turn one on only for named, qualified businesses under the contact-use gate. Plain detail, such as an event page or a full job text, may be used when the request needs it and the price allows it.
+- **Leave alone** settings are not filled in by VibeLeads. Proxy settings stay at the Actor's default and are never changed to get past a refusal. Keys, webhooks and personal-data options stay empty or off. Set a fallback or address-guessing setting to off or none if it is on by default; if that is not possible, use another Actor.
+- Check the actual output rows before mapping them. Summary and error rows are not leads.
 
-For every route: verify actual output rows before mapping; preserve company identity, source URL, collection date, contact state and evidence; summary/error rows are not leads.
+## Contents
+
+- [producthunt-scraper-pro](#producthunt-scraper-pro)
+- [ycombinator-scraper](#ycombinator-scraper)
+- [shopify-app-store-scraper](#shopify-app-store-scraper)
+- [salesforce-appexchange-scraper](#salesforce-appexchange-scraper)
+- [apify-store-scraper](#apify-store-scraper)
+- [startup-investors-scraper](#startup-investors-scraper)
+- [pitchbook-scraper](#pitchbook-scraper)
+- [acquire-com-scraper](#acquire-com-scraper)
 
 ## producthunt-scraper-pro
 
-`khadinakbar/producthunt-scraper-pro` · ID `DTljt4BJQ9K6xJp14` · build 1.4.18 · required: mode-specific (check live schema).
+`khadinakbar/producthunt-scraper-pro` · [Store page](https://apify.com/khadinakbar/producthunt-scraper-pro)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `mode` | string (one of leaderboard, search, topic, urls) | Scraping Mode |
-| `leaderboardPeriod` | string (one of daily, weekly, monthly, yearly) | Leaderboard Period |
-| `searchQuery` | string | Search Query |
-| `topic` | string | Topic Slug |
-| `startUrls` | array | Start URLs |
-| `maxResults` | integer (min 1; max 20000) | Max Results |
-| `excludeProductHuntUrls` | array | Exclude Product Hunt Launch URLs |
-| `productHuntResumeCursor` | string | Product Hunt Resume Cursor |
-| `includeAllProducts` | boolean | Include All Published Products |
-| `maxConcurrency` | integer (min 1; max 5) | Max Concurrency |
-| `enrichEmails` | boolean | Find Email Addresses **contact stage** |
-| `resolveWebsites` | boolean | Resolve Product Websites |
-| `maxWebsitePages` | integer (min 1; max 5) | Maximum Website Pages per Product |
-| `maxEmailsPerProduct` | integer (min 1; max 3) | Maximum Public Emails per Product **contact stage** |
-| `verifyEmails` | boolean | Verify Emails with EmailListVerify **contact stage** |
-| `findContacts` | boolean | Fill Missing Contacts **contact stage** |
-| `websiteUrlOverrides` | array | Approved External Website Overrides |
-| `startDate` | string | Start Date (YYYY-MM-DD) |
-| `endDate` | string | End Date (YYYY-MM-DD) |
-| `lookbackDays` | integer (min 1; max 365) | Lookback Days |
-| `outputMode` | string (one of full, lean, leads) | Output Mode |
+Scrape Product Hunt launches by day, week, month, topic, keyword or URL with votes, ranks, comments, checked websites, verified emails, website contacts, maker LinkedIn, company LinkedIn and tech stack. Export JSON, CSV or Excel.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `onlyWithEmails`, `enrichEmails` (on by default), `verifyEmails` (on by default), `findContacts` (on by default), `websiteContacts`, `makerLinkedIn`, `makerEmails`.
 
 ## ycombinator-scraper
 
-`khadinakbar/ycombinator-scraper` · ID `it8FpWzwrVxQlmofi` · build 0.3.2 · required: mode-specific (check live schema).
-Scrape the Y Combinator ecosystem — companies (5,700+), founders (8,000+), open jobs (3,000+), news mentions and YC Launch posts. Three ways to use it, pick any one:
+`khadinakbar/ycombinator-scraper` · [Store page](https://apify.com/khadinakbar/ycombinator-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `startUrls` | array | 🔗 Start URLs (paste any YC URL — auto-routed) |
-| `mode` | string (one of companies, jobs) | 🎯 Mode (used when Start URLs is empty) |
-| `query` | string | 🔎 Free-text query |
-| `batches` | array (48 options) | 🏢 Companies · YC Batches |
-| `industries` | array (9 options) | 🏢 Companies · Industries |
-| `regions` | array (17 options) | 🏢 Companies · HQ Regions |
-| `topCompany` | boolean | 🏢 Companies · Top Companies Only |
-| `isHiring` | boolean | 🏢 Companies · Hiring Companies Only |
-| `nonprofit` | boolean | 🏢 Companies · Nonprofits Only |
-| `minTeamSize` | integer (min 0; max 100000) | 🏢 Companies · Minimum Team Size |
-| `maxTeamSize` | integer (min 0; max 100000) | 🏢 Companies · Maximum Team Size |
-| `jobRole` | string (10 options) | 💼 Jobs · Role |
-| `jobLocation` | string | 💼 Jobs · Location |
-| `scrapeFounders` | boolean | 👥 Enrich · Scrape Founders |
-| `scrapeOpenJobs` | boolean | 💼 Enrich · Scrape Open Jobs per Company |
-| `scrapeJobDescriptions` | boolean | 📝 Enrich · Scrape Full Job Descriptions |
-| `scrapeNewsAndLaunches` | boolean | 📰 Enrich · Scrape News Mentions & YC Launch Posts |
-| `maxResults` | integer (min 0; max 100000) | 🔢 Maximum Results |
-| `startPage` | integer (min 0; max 9999) | 📄 Pagination · Start Page (0-based Algolia offset) |
-| `pageLimit` | integer (min 0; max 1000) | 📄 Pagination · Page Limit (max Algolia pages to crawl) |
-| `monitoringMode` | boolean | 🛰️ Monitoring Mode (incremental scheduled runs) |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape Y Combinator companies, founders and jobs: filter by batch, industry, region or hiring, with founder bios and socials, open roles with salary, equity and visa, and news.
+
+- Required input: depends on the mode; check the live input.
+- Leave alone: `proxyConfiguration`.
 
 ## shopify-app-store-scraper
 
-`khadinakbar/shopify-app-store-scraper` · ID `nvdkTgPT0l2uOTwgl` · build 0.1.6 · required: mode-specific (check live schema).
+`khadinakbar/shopify-app-store-scraper` · [Store page](https://apify.com/khadinakbar/shopify-app-store-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `queries` | array | Search queries |
-| `startUrls` | array | Start URLs |
-| `mode` | string (one of auto, search, category, app_detail, reviews) | Mode |
-| `scrapeReviews` | boolean | Also scrape reviews for each app |
-| `enrichDetails` | boolean | Enrich search/category results with full detail **contact stage** |
-| `maxApps` | integer (min 1; max 5000) | Max apps per query/category |
-| `maxReviews` | integer (min 1; max 20000) | Max reviews per app |
-| `reviewSort` | string (one of most_recent, highest_rating, lowest_rating, most_helpful) | Review sort order |
-| `reviewRating` | integer (min 0; max 5) | Filter reviews by star rating |
-| `country` | string | Proxy country |
-| `maxConcurrency` | integer (min 1; max 50) | Max concurrency |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape Shopify App Store apps, pricing plans, ratings and merchant reviews by search, category or app URL.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `enrichDetails`.
+- Leave alone: `proxyConfiguration`.
 
 ## salesforce-appexchange-scraper
 
-`khadinakbar/salesforce-appexchange-scraper` · ID `wHmSH8gBGgMFVKYMU` · build 1.1.2 · required: mode-specific (check live schema).
+`khadinakbar/salesforce-appexchange-scraper` · [Store page](https://apify.com/khadinakbar/salesforce-appexchange-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `listingUrls` | array | Listing URLs or IDs |
-| `listingType` | string (one of App, Consulting) | Listing type (browse mode) |
-| `keyword` | string | Keyword filter (browse mode) |
-| `maxResults` | integer (min 1; max 5000) | Max results |
-| `maxScan` | integer (min 1; max 5000) | Max listings to scan (keyword mode) |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape Salesforce AppExchange app listings: name, publisher firmographics (website, email, country, size), pricing plans, edition matrix, supported languages, average rating and review count.
+
+- Required input: depends on the mode; check the live input.
+- Leave alone: `proxyConfiguration`.
 
 ## apify-store-scraper
 
-`khadinakbar/apify-store-scraper` · ID `LfwBeMS8ej3n1p8QK` · build 1.1.9 · required: mode-specific (check live schema).
+`khadinakbar/apify-store-scraper` · [Store page](https://apify.com/khadinakbar/apify-store-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `categoryNames` | array | Category Names |
-| `sortBy` | string (one of popularity, newest, lastUpdate, totalUsers, relevance) | Sort By |
-| `pricingModels` | string (one of All, FREE, PAID) | Pricing Models |
-| `maintainedBy` | string (one of All Developers, apify) | Maintained By |
-| `maxItems` | integer (min 0) | Max Items |
-| `enrichDetails` | boolean | Enrich with Detail Data **contact stage** |
-| `detailConcurrency` | integer (min 1; max 20) | Detail Fetch Concurrency |
+Pull Apify Store listings with monthly users, success rate, price, price history and who pays usage. Compare Actors, watch changes.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `enrichDetails` (on by default).
 
 ## startup-investors-scraper
 
-`khadinakbar/startup-investors-scraper` · ID `KNOFDhdwSdfQQi9uj` · build 0.1.7 · required: `lists`.
+`khadinakbar/startup-investors-scraper` · [Store page](https://apify.com/khadinakbar/startup-investors-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `lists` | array | Investor lists |
-| `investorTypes` | array | Investor type filter |
-| `stages` | array | Funding stage filter |
-| `geographies` | array | Geography filter |
-| `checkSizeContains` | array | Check size contains |
-| `leadOnly` | boolean | Lead investors only |
-| `maxInvestors` | integer (min 1; max 5000) | Max investors |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape public OpenVC investor lists for startup fundraising: VC firms, angels, family offices and accelerators with check size, stages, thesis, geographies and profile links.
+
+- Required input: `lists`.
 
 ## pitchbook-scraper
 
-`khadinakbar/pitchbook-scraper` · ID `AUNBd9g5ZZk4E4YzN` · build 0.2.8 · required: mode-specific (check live schema).
+`khadinakbar/pitchbook-scraper` · [Store page](https://apify.com/khadinakbar/pitchbook-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `profileUrls` | array | Public PitchBook URLs **contact stage** |
-| `maxItems` | integer (min 1; max 25) | Maximum records |
-| `useApifyProxy` | boolean | Restricted access control **not used** |
-| `useGoogleSearchFallback` | boolean | Restricted access control **not used** |
+Extract public PitchBook profile and research metadata from supplied URLs.
+
+- Required input: depends on the mode; check the live input.
 
 ## acquire-com-scraper
 
-ID `IzMeaEaveAmTFhndd`. Live metadata/schema unavailable at inspection. Treat as a coverage gap until a fresh read verifies it; do not run from assumptions.
+`khadinakbar/acquire-com-scraper` · [Store page](https://apify.com/khadinakbar/acquire-com-scraper)
+
+Read public startup-for-sale listings from Acquire.com, Empire Flippers and similar sites: asking price, revenue, profit, multiples and niche.
+
+- Required input: depends on the mode; check the live input.
+- Leave alone: `alertWebhookUrl`, `alertWebhookHeaders`, `slackWebhookUrl`, `discordWebhookUrl`, `telegramBotToken`, `whatsappAccessToken`, `proxyConfiguration`.
