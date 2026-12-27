@@ -1,4 +1,4 @@
 interface:
   display_name: "Outreach Drafting"
-  short_description: "Research and qualify relevant business prospects"
+  short_description: "Draft outreach for your review"
   default_prompt: "Use $outreach-drafting to help with my B2B prospecting workflow."

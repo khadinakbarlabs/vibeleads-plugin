@@ -1,11 +1,28 @@
 {
   "name": "vibeleads-b2b",
-  "version": "0.5.4",
-  "description": "Context-aware B2B prospecting, enrichment, email quality, feedback, visual reports and bounded recurring research skills.",
+  "displayName": "VibeLeads: B2B Lead Finder",
+  "version": "0.5.6",
+  "description": "B2B prospecting skills: pick buyers, find and qualify companies, check buying signals, find published business contacts, check email lists and draft outreach. Live searches run on your own Apify account.",
   "author": {
-    "name": "Khadin Akbar"
+    "name": "Khadin Akbar",
+    "email": "hello@khadinakbar.com",
+    "url": "https://github.com/khadinakbarlabs"
   },
   "license": "MIT",
-  "homepage": "https://github.com/khadinakbarlabs/vibeleads",
-  "repository": "https://github.com/khadinakbarlabs/vibeleads"
+  "homepage": "https://github.com/khadinakbarlabs/vibeleads-plugin",
+  "repository": "https://github.com/khadinakbarlabs/vibeleads-plugin",
+  "keywords": [
+    "b2b",
+    "lead-generation",
+    "prospecting",
+    "sales",
+    "account-research",
+    "lead-qualification",
+    "outreach"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/plugin/README.md",
+  "supportUrl": "https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/plugin/SUPPORT.md",
+  "privacyPolicyUrl": "https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/plugin/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/plugin/TERMS.md"
 }

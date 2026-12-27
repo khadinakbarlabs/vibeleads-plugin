@@ -30,7 +30,7 @@ https://www.vibeleads.app/mcp
 |---|---|
 | ChatGPT | Open **Plugins → + → Add custom MCP server**, paste the URL and choose **OAuth**. In chat, type `@` and select VibeLeads. |
 | Claude | Open **Settings → Connectors → Add custom connector**, paste the URL and connect your Apify account. |
-| Claude Code | Install the plugin: `/plugin marketplace add khadinakbarlabs/vibeleads`, then `/plugin install vibeleads@vibeleads-local`, then open `/mcp` and sign in. Or add only the server: `claude mcp add --transport http vibeleads https://www.vibeleads.app/mcp`. |
+| Claude Code | Install the plugin: `/plugin marketplace add khadinakbarlabs/vibeleads-plugin`, then `/plugin install vibeleads@vibeleads-local`, then open `/mcp` and sign in. Or add only the server: `claude mcp add --transport http vibeleads https://www.vibeleads.app/mcp`. |
 | Codex | Clone this repo, run `codex plugin marketplace add /absolute/path/to/vibeleads`, then `codex plugin add vibeleads@vibeleads-local`. Or add only the server: `codex mcp add vibeleads --url https://www.vibeleads.app/mcp`. |
 | Cursor | Add the URL as an HTTP MCP server, or import the [`connector/`](connector/) plugin folder. |
 | Other remote MCP clients | Add the URL to your client's HTTP MCP settings and use OAuth. |
@@ -109,7 +109,7 @@ For another desktop stdio client set the command to `npx` and the arguments to `
 
 ## Plugins and skills
 
-The skills plugin is the backup when you cannot add the connector. It keeps the identifier `vibeleads-b2b@vibeleads-local` and the `plugin/` installation path. It adds research, lead-quality review and reporting skills. Its tagged ZIPs remain available. [B2B skills and install instructions](SKILLS-PLUGIN.md) · [Release downloads](https://github.com/khadinakbarlabs/vibeleads/releases/latest)
+The skills plugin is the backup when you cannot add the connector. It keeps the identifier `vibeleads-b2b@vibeleads-local` and the `plugin/` installation path. It adds research, lead-quality review and reporting skills. Its tagged ZIPs remain available. [B2B skills and install instructions](SKILLS-PLUGIN.md) · [Release downloads](https://github.com/khadinakbarlabs/vibeleads-plugin/releases/latest)
 
 Claude Code can also use this checkout’s project-level MCP entry. Choose either the plugin connection or the project connection to avoid registering the same server twice. To check the plugin files offline, run `node scripts/check-connector.mjs`. The tools themselves come live from the server, so check the actions shown in your chat as well.
 
@@ -127,4 +127,4 @@ A seller project can use your website to draft a buyer profile, remember your pr
 
 ## Release archives
 
-This checkout builds the connected VibeLeads 2.0.0 and VibeLeads B2B 0.5.4 candidates. The public downloads page shows which versions have been released. Choose a root ZIP for a host importer or a portable ZIP to extract the named plugin directory. Verify the download against `SHA256SUMS.txt`. To reproduce all four archives from a checkout, run `python3 scripts/package_distribution.py --output /absolute/path/outside-the-checkout`.
+This checkout builds the connected VibeLeads 2.0.0 and VibeLeads B2B 0.5.6 candidates. The public downloads page shows which versions have been released. Choose a root ZIP for a host importer or a portable ZIP to extract the named plugin directory. Verify the download against `SHA256SUMS.txt`. To reproduce all four archives from a checkout, run `python3 scripts/package_distribution.py --output /absolute/path/outside-the-checkout`.

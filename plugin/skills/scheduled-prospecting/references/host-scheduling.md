@@ -1,6 +1,6 @@
 # Scheduling belongs to the host
 
-Checked October 5, 2026. Host plans, versions and tool access vary; inspect available tools/settings again before creation. Package metadata does not make a scheduler or authenticated data runtime appear.
+Host plans, versions and tool access vary; inspect available tools/settings again before creation. Package metadata does not make a scheduler or authenticated data runtime appear.
 
 | Host | Supported path to inspect | Key execution check |
 | --- | --- | --- |

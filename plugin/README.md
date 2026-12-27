@@ -1,48 +1,66 @@
 # VibeLeads: B2B Lead Finder
 
-Find the right companies, understand why they might buy, and prepare a lead list you can trust.
+Find companies that fit your offer, see why they might buy, and get a lead list with a source link for every claim.
 
-VibeLeads is a skills-only plugin for your AI assistant. It brings the prospecting process together: ideal customer profiles, source selection, buying signals, company research, company and public contact enrichment, email validation, qualification, list hygiene, account plans, and outreach drafts. It also reuses scoped business context, improves targeting from deliberate feedback, resumes sessions, prepares bounded recurring research and produces private visual reports.
+VibeLeads is a set of 26 skills for Claude. They guide Claude through B2B prospecting: choosing buyers, picking sources, finding companies, checking buying signals, finding published business contacts, checking email lists, cleaning lead lists and drafting outreach for you to review.
 
-**Live collection requires your own authenticated Apify account.** Run `apify login` once with the official Apify CLI; the CLI keeps your login. The skills-only package `vibeleads-b2b@vibeleads-local` can use your existing connection and does not add a second MCP server. Use your own account; data collection is billed there. Planning and working with files need no data connection. Setup details belong in the [connection guide](skills/lead-engine/references/connection-guide.md).
+Made by [Khadin Akbar](https://github.com/khadinakbarlabs), who also publishes the Apify Actors it uses. Contact: hello@khadinakbar.com.
 
-## Data sources, legal basis and opt-out
+## What this plugin runs, sends and fetches
 
-- **Where the data comes from:** public business information only: company websites, business directories and maps listings, public job posts, public reviews, public company registries and public professional profiles. VibeLeads collects it through VibeLeads Actors that run on the user's own Apify account; the plugin holds no database of people.
-- **Legal basis:** legitimate interest in business-to-business outreach (GDPR Article 6(1)(f)), limited to work contact details that a business or professional has made public. Users must keep requests minimal and follow the outreach rules that apply to them.
-- **Opt-out:** anyone listed can ask to be removed by e-mailing khadinakbaronline@gmail.com with the business name or address to suppress. The maintainer replies to confirm. Because each search runs on a user's own account, users must also honour removal requests: delete the person from their exports and add them to their do-not-contact list so later searches skip them.
+| Question | Answer |
+| --- | --- |
+| What is installed? | Text files only: skills, reference guides and templates. No scripts, hooks, servers or background jobs. |
+| What does it run by itself? | Nothing. Claude follows a skill when your request matches it. |
+| What can Claude run while using it? | The official Apify command-line tool, or an Apify connection you already have, to start the searches you approve and read their results. It may also use your app's own web search and page reading. |
+| Where does data go? | Search inputs go to Apify and are processed by the Actor you approve, in your own Apify account. Some Actors pass the search words or links to other data services that fetch public pages. Web searches go to your app's search provider. The plugin itself sends nothing to its author. |
+| What does it cost? | The plugin is free. Apify bills searches to your account. You see the source, the limits and the most a search can cost before it starts. Your approval also covers a replacement from the same list, for the same source and within the same budget. |
+| Does the author earn from it? | Yes. The author publishes the Actors and may earn money when you run a paid one. As their publisher, the author sees the run statistics Apify gives every publisher, and any run you choose to share. |
+| Whose tools does it use? | 125 public Actors by the same author, listed in the [source catalog](skills/lead-engine/references/source-catalog.md). Another publisher's Actor runs only if you say yes to it by name. |
+| Does it send messages? | No. It writes drafts. It does not send email, submit forms or upload contact lists. |
+| Does it remember me? | No. It does not read or change Claude's memory or past chats. It saves a file only when you ask for one, apart from a temporary file that holds the input of a search you approved. |
 
-## Start with a normal request
+## Set up
+
+1. Install the plugin from Claude's plugin directory, or from GitHub:
+
+   ```sh
+   claude plugin marketplace add khadinakbarlabs/vibeleads-plugin
+   claude plugin install vibeleads-b2b@vibeleads-local
+   ```
+
+2. For live searches, install the [Apify CLI](https://docs.apify.com/cli/docs/installation) and run `apify login` once. The Apify tool keeps your login. Never paste a key into the chat.
+
+Planning, cleaning a list, reports and drafts need no Apify account. Live searches need a place where Claude can run commands, such as Claude Code, or an existing Apify connection. Details: [connection guide](skills/lead-engine/references/connection-guide.md).
+
+## Try these
 
 - “I sell SEO to dentists. Find 25 independent clinics in Austin with evidence of a website or reputation problem.”
+- “I'm a video editor. Who should I sell to, and where would I find them?”
 - “Find SaaS companies hiring their first growth marketer. Show the job date and the company behind it.”
 - “Find Product Hunt launches relevant to my onboarding service, then research the teams.”
-- “I asked for Apollo data. Tell me which exact route you can use before running anything.”
-- “Enrich these companies and contacts, prefer my Actors, and use a suitable fallback where needed.”
-- “Validate these business emails and separate actual mailbox verdicts from basic syntax and MX checks.”
-- “Clean this CSV, preserve distinct contacts at one company, and flag unverified emails.”
-- “Draft three personal opening lines for the strongest accounts. Leave them ready for review.”
-- “Remember this business brief in my chosen workspace, then continue from it next session.”
+- “I asked for Apollo data. Tell me what you can and cannot use before running anything.”
+- “Clean this CSV, keep different contacts at one company, and flag unverified emails.”
+- “Check these business emails for typos, dead domains and shared inboxes.”
 - “These leads are mostly chains. Improve the targeting and explain what you changed.”
-- “Make a visual report with evidence, uncertain emails, changes since last session and next actions.”
-- “Prepare a weekly review of my saved prospects. Use the host scheduler only when available.”
+- “Draft three opening lines for the strongest accounts. Leave them ready for review.”
+- “Write a business brief for my agency and save it in this folder.”
+- “Make a visual report with evidence, uncertain emails and next actions.”
 
-The assistant uses existing context, asks only for material missing information, and prepares a small search plan. It explains the sources, exclusions, output, and any collection cost before a billable search. It respects previously authorized budgets.
+## What you get
 
-## What you receive
+A ranked company or contact list with source links, dates, fit reasons, buying signals, contact status, exclusions and the next useful action. Missing facts stay marked as unknown. A search that finds no matching companies is reported as empty, and a partial search is reported as partial.
 
-A ranked company or contact list with source links, dates, fit reasons, buying signals, contact status, confidence, exclusions, and the next useful action. CSV/JSON imports can produce a private report with selected source/CRM fields, opt-outs and duplicate conflicts preserved in a companion mapping. CSV exports escape spreadsheet formulas. A successful search with zero matching companies is reported as an empty result. Partial coverage and unknown email deliverability stay visible.
-
-## Workflows
+## Skills
 
 | Workflow | Skill |
 | --- | --- |
 | Guided prospecting from an offer to a lead list | `lead-engine` |
-| Understand the business and reuse a scoped brief | `business-context` |
+| Write a business brief: offer, buyers, exclusions | `business-context` |
 | Choose a useful next search from evidence and feedback | `adaptive-prospecting` |
-| Learn preferences from deliberate feedback | `feedback-learning` |
-| Resume sessions without repeating work or resetting spend | `session-continuity` |
-| Bounded recurring research and weekly reviews | `scheduled-prospecting` |
+| Adjust targeting from your lead ratings | `feedback-learning` |
+| Continue from a handoff file or report you provide | `session-continuity` |
+| Recurring research with a set scope, budget and end date | `scheduled-prospecting` |
 | Interactive reports, comparisons and feedback download | `lead-reporting` |
 | ICP, territory, pains, disqualifiers, offer hypotheses | `ideal-customer-profile` |
 | Select sources and disclose coverage gaps | `source-planning` |
@@ -57,53 +75,48 @@ A ranked company or contact list with source links, dates, fit reasons, buying s
 | Events, communities and channel partnerships | `partnership-prospecting` |
 | Creator businesses and agencies | `creator-prospecting` |
 | Account and decision-maker enrichment | `company-enrichment` |
-| Mailbox validation and honest quality states | `email-validation` |
+| Check email lists for format, mail-server and shared-inbox problems | `email-validation` |
 | Public business contacts and email quality | `contact-enrichment` |
 | Account research and buying committee | `account-research` |
 | Qualification, suppression, deduplication and exports | `lead-list-quality` |
 | Evidence-based outreach drafts | `outreach-drafting` |
 | Pipeline handoff and prospecting experiments | `pipeline-handoff` |
 
-See the [source coverage guide](skills/lead-engine/references/source-coverage.md) and [source catalog](skills/lead-engine/references/source-catalog.md). Your Actors are preferred. If they are unavailable, do not cover the task, or fail, the assistant can use a verified Actor from another publisher, explain why, and stay within the remaining authorized budget. See [fallback guidelines](skills/lead-engine/references/actor-failover.md).
+What each kind of source can and cannot prove is in the [source coverage guide](skills/lead-engine/references/source-coverage.md).
 
-Cataloged schemas describe availability at inspection time; they do not prove every route produces working lead data. Apollo, ZoomInfo and similar branded databases are not implied by similarly named alternatives.
+## Data sources, legal basis and opt-out
 
-## Better decisions across sessions
+- **Where the data comes from:** public pages only. These are company websites, business directories and map listings, job posts, reviews, company registries, tenders, ad libraries, news, professional profiles, public posts and comments on social and community sites, and creator profiles and channels. Results can include names, job titles, profile links, and published emails and phone numbers. The author's Apify Actors collect it in the user's own Apify account; the plugin holds no database of people.
+- **Legal basis:** the plugin is made for business-to-business research and outreach, for which the usual basis is legitimate interest (GDPR Article 6(1)(f)). The user decides what to collect, so the user must confirm that this or another basis applies in their case, keep requests small and follow local outreach rules. Being public is not consent.
+- **Opt-out:** a listed person can ask the user who contacted them to delete their details, and can e-mail hello@khadinakbar.com for help. The author replies, but holds no list and cannot delete data from users' files. Users must honour a request: delete the person from their files and Apify results, and add them to their do-not-contact list so later searches skip them.
 
-VibeLeads uses the current host model to research your business and form a narrow, editable search hypothesis. It separates confirmed facts from assumptions, learns from explicit corrections, and recommends the next useful action. Saved business briefs and handoffs live in your chosen workspace; the plugin does not create invisible memory or need another model API key.
+## Limits
 
-The visual report includes search, quality filters, expandable evidence, budget status, session comparisons, deliberate feedback download and print/save-PDF. It recalculates qualification from canonical evidence. [Reporting guide](skills/lead-reporting/references/report-guide.md) · [Context guide](skills/business-context/references/context-protocol.md).
+- Results can be incomplete, old or wrong. Scores are research aids, not a promise that a company will buy.
+- A listed Actor can stop working when its source changes. The catalog records public availability and input on its check date, not a test run.
+- An email that passes a basic check may still bounce, and a published address is not permission to message someone.
+- VibeLeads stops when a source asks for a login, shows a challenge or refuses access.
+- Recurring research needs your app's own scheduler. Nothing is scheduled at installation.
 
-Scheduled research uses the host’s supported scheduler with explicit scope, timezone, run/period allowance and stop rules. No schedule starts on installation. Local credentials do not automatically work in a cloud runner. [Scheduling guide](skills/scheduled-prospecting/references/schedule-contract.md).
+## Troubleshooting
 
-## Install from the same repository
+| Problem | Fix |
+| --- | --- |
+| Claude only gives a plan | No Apify connection was found, or this app cannot run commands. Run `apify login` where Claude Code runs, or give Claude an export file. |
+| “Not logged in” or wrong account | Run `apify login` again, then ask Claude to check the account name. |
+| Search refused for cost | The Actor's minimum charge is above your limit. Raise the limit yourself or ask for fewer results. |
+| Fewer leads than requested | Ask Claude to show what was filtered out and which part of the search was incomplete. |
+| An Actor is unavailable | Claude tries another listed Actor for the same source, within your budget. If none fits, it asks before using anyone else's. |
+| Skills do not appear | Run `claude plugin list`, check that `vibeleads-b2b` is enabled, then restart the app. |
 
-**Install from GitHub.** In Claude Code use `claude plugin marketplace add khadinakbarlabs/vibeleads` followed by `claude plugin install vibeleads-b2b@vibeleads-local`. Codex users can clone the repository, run `codex plugin marketplace add /absolute/path/to/vibeleads`, then `codex plugin add vibeleads-b2b@vibeleads-local`.
+More help: [support](SUPPORT.md) or hello@khadinakbar.com.
 
-**Install from a downloaded ZIP.** Extract a root ZIP into its own folder, or open the vibeleads-b2b folder from a portable ZIP. Replace YOUR_FOLDER below with the full path of the folder containing this README, then run the pair for your client.
+## Other apps
 
-```sh
-claude plugin marketplace add YOUR_FOLDER
-claude plugin install vibeleads-b2b@vibeleads-b2b
-```
+The same folder works in other apps that read Agent Skills. Codex: clone the repository, run `codex plugin marketplace add` with the folder path, then `codex plugin add vibeleads-b2b@vibeleads-local`. Cursor: copy this folder to `~/.cursor/plugins/local/vibeleads-b2b` and reload. Tested apps are listed under [platform support](https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/docs/platform-support.md).
 
-```sh
-codex plugin marketplace add YOUR_FOLDER
-codex plugin add vibeleads-b2b@vibeleads-b2b
-```
+## Policies
 
-Reload your client. Try “Find buyers for my product” or invoke the lead-engine skill. The B2B skills reuse your existing Apify connection. A cloud chat also needs support for the capabilities you intend to use.
+[Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [License](LICENSE.md) · [Attribution](THIRD-PARTY-NOTICES.md)
 
-Cursor: copy the whole plugin into `~/.cursor/plugins/local/vibeleads-b2b`, reload the window and verify its 26 skills in Customize. A same-name marketplace edition takes precedence; external symlinks are unsupported. Other Agent Skills hosts can discover the shared `skills/` directory; keep the whole directory together because the skills share resources.
-
-See [platform support](https://github.com/khadinakbarlabs/vibeleads/blob/main/docs/platform-support.md) for tested and untested surfaces. Loading skills, connecting data, and marketplace approval are separate checks.
-
-## Working with your own files
-
-The plugin contains only instructions and reference text, no scripts. Your assistant maps, checks and reports on your files with its own tools. Imports and reports need no account. Reading an existing run uses your Apify CLI login, keeps partial pages and starts no collection. See the [record contract](skills/lead-engine/references/record-contract.md) and [local data workflow](skills/lead-engine/references/local-data-workflow.md).
-
-## Trust
-
-[Privacy](PRIVACY.md), [terms](TERMS.md), [security](SECURITY.md), [support](SUPPORT.md), [inspiration and attribution](THIRD-PARTY-NOTICES.md).
-
-The source is published at [khadinakbarlabs/vibeleads-plugin](https://github.com/khadinakbarlabs/vibeleads). Tagged packages are available from [GitHub Releases](https://github.com/khadinakbarlabs/vibeleads/releases). Vendor directory review and approval are separate from GitHub availability; see the [submission handoff](https://github.com/khadinakbarlabs/vibeleads/blob/main/docs/submission-handoff.md) for observed status.
+Product and company names such as Google Maps, LinkedIn, Apollo, ZoomInfo, Reddit and Shopify belong to their owners and are used only to say where public data comes from or what an Actor is compared with. VibeLeads is independent and is not affiliated with, or endorsed by, them, Apify or Anthropic.

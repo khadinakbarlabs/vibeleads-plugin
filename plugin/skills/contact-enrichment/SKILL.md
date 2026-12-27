@@ -1,12 +1,13 @@
 ---
 name: contact-enrichment
-description: Find relevant permitted business contact routes or professional roles for named qualified companies. Use for targeted contact enrichment; existing mailbox verdict checks belong to email-validation, and broad company discovery keeps contact extraction off.
+description: Finds relevant permitted business contact routes or professional roles for named qualified companies. Use for targeted contact enrichment; checks of an existing email list belong to email-validation, and broad company discovery keeps contact extraction off.
 ---
 
 # Contact Enrichment
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guides: [public contact quality](../lead-engine/references/sources/public-contact-quality.md) and [b2b companies and contacts](../lead-engine/references/sources/b2b-companies-and-contacts.md). Read the live input before a run.
 
 Read [enrichment waterfall](references/enrichment-waterfall.md), then [contact playbook](references/playbook.md) and [record contract](../lead-engine/references/record-contract.md). Begin with resolved official domains/companies, not an unfiltered mass list. Use the least intrusive public business route: contact page, role address or professional business contact with provenance.
 

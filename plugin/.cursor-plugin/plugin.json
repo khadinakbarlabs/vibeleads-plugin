@@ -1,12 +1,12 @@
 {
   "name": "vibeleads-b2b",
-  "version": "0.5.4",
-  "description": "Context-aware B2B prospecting, enrichment, email quality, feedback, visual reports and bounded recurring research skills.",
+  "version": "0.5.6",
+  "description": "B2B prospecting skills: pick buyers, find and qualify companies, check buying signals, find published business contacts, check email lists and draft outreach. Live searches run on your own Apify account.",
   "author": {
     "name": "Khadin Akbar"
   },
   "license": "MIT",
   "skills": "./skills/",
-  "homepage": "https://github.com/khadinakbarlabs/vibeleads",
-  "repository": "https://github.com/khadinakbarlabs/vibeleads"
+  "homepage": "https://github.com/khadinakbarlabs/vibeleads-plugin",
+  "repository": "https://github.com/khadinakbarlabs/vibeleads-plugin"
 }

@@ -1,7 +1,14 @@
-# Support and troubleshooting
+# Support
 
-First identify the skill and host, whether the task is planning/import/live collection, and the safe error category. Read the connection guide for missing tools, expired authentication, schema changes, minimum-charge rejection and partial/empty results.
+- E-mail: hello@khadinakbar.com
+- Public issues: [open an issue](https://github.com/khadinakbarlabs/vibeleads-plugin/issues/new)
+- Common problems: see Troubleshooting in the [README](README.md#troubleshooting)
+- Setup and live searches: [connection guide](skills/lead-engine/references/connection-guide.md)
 
-For a bug report include package version, host version, skill name, sanitized reproduction input and expected vs observed behavior. Do not include API keys, credential files, private lead lists, raw metadata/build payloads or customer data. A fixture using fictional companies is preferred.
+VibeLeads is maintained by Khadin Akbar.
 
-VibeLeads is maintained by Khadin Akbar. [Open an issue in the public support repository](https://github.com/khadinakbarlabs/vibeleads/issues/new) with a sanitized report. Public issues are visible to others. For credential or security concerns, follow the [security guidance](SECURITY.md); never post the secret itself.
+## What to include
+
+The plugin version, the app and its version, the skill or request you used, what you expected and what happened. Use made-up company names.
+
+Do not send API keys, login files, private lead lists, raw logs or customer data. Public issues are visible to everyone. For a security problem, e-mail instead and follow the [security page](SECURITY.md).

@@ -1,4 +1,4 @@
 interface:
   display_name: "VibeLeads Lead Engine"
-  short_description: "Research and qualify relevant business prospects"
+  short_description: "Go from an offer to a lead list"
   default_prompt: "Use $lead-engine to help with my B2B prospecting workflow."

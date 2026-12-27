@@ -1,15 +1,37 @@
 # VibeLeads privacy policy
 
-Publisher and maintainer: Khadin Akbar. This policy covers the open-source VibeLeads plugin at [the public repository](https://github.com/khadinakbarlabs/vibeleads).
+Last updated: 27 December 2026. Publisher and contact: Khadin Akbar, hello@khadinakbar.com.
 
-This skills-only package contains only instructions, public source summaries and examples, with no scripts. It contains no hosted VibeLeads service, data-provider key or automatic telemetry. The assistant reads the local files you name and writes the outputs you request; the package does not transmit them. Visual reports use embedded local styles/scripts, with no remote assets or tracking. Clicking an evidence link can open the user's source site.
+This policy covers the VibeLeads: B2B Lead Finder plugin (`vibeleads-b2b`) from [this repository](https://github.com/khadinakbarlabs/vibeleads-plugin). Other VibeLeads products have their own policies.
 
-When the host follows the skills to collect data, the host assistant and the user’s chosen data service process submitted queries and results under their own policies. Live collection uses the user’s account. Runs, datasets and retained outputs may contain business/contact data. Keep queries minimal, use public business data, and review exports for unnecessary private information.
+## What the author collects
 
-Users control local output storage and provider-account data retention/deletion. The package does not automatically delete third-party records. Do not place API keys, private logs or contact datasets in the repository or release archives. This policy covers the distributed local package. The host assistant, GitHub and external data providers apply their own privacy policies to their services.
+The plugin sends the author nothing. It is text files only, with no server, account, tracking or usage reporting.
 
-Business briefs, session handoffs, deliberate feedback and private reports can be saved in the user's chosen workspace outside the plugin. Host memory is optional and has its own scope/deletion controls. No cross-host persistence or model training is implied. Product feedback is not sent to the developer automatically. If you choose to open a public GitHub issue, its contents are sent to GitHub and visible to the maintainer and other visitors; use sanitized fictional examples. Manage or delete your issue content through GitHub. Real recurring jobs, when requested, use the host's scheduler and its data/usage policies; the plugin does not activate a job on installation.
+## What your apps process
 
-When connected to a VibeLeads backend with seller projects, the authenticated Apify account stores project briefs, first-party excerpts, profiles, preferences, buyer evidence and feedback in its named VibeLeads store. Each project has its own records. People sharing one Apify identity share its project access. Buyer excerpts, original URLs, raw query descriptions and returned candidate details follow the backend’s result-retention policy. Project accounting retains amounts, bill references and their supporting billing notes, source activity, and hashed identities used to count distinct opportunities. Brand settings, accounting and feedback persist in the account until removed. Users can manage stored data in Apify.
+- **Claude** (or another app you install this in) processes your messages, the files you point to and the search results, under that app's own policy.
+- **Apify** processes the searches you approve, under your own account and Apify's policy. Search inputs, runs and results are stored in your Apify account.
+- **The Actors** are programs published by the same author. They run in your Apify account and process your search inputs there. Some pass the search words or links to other data services that fetch public pages. The author may earn money from paid runs, and sees the run statistics Apify gives every publisher plus any run you choose to share.
+- **Web search**, if your app has it and Claude uses it, sends the search words to your app's search provider.
+- **GitHub** handles downloads and any issue you open. Public issues are visible to everyone, so use made-up examples.
 
-Data sources, legal basis and opt-out: the plugin uses public business information only (company websites, directories and maps listings, public job posts, reviews, company registries and public professional profiles), collected on the user's own Apify account. The legal basis is legitimate interest in business-to-business outreach (GDPR Article 6(1)(f)). Anyone listed can ask to be removed by e-mailing khadinakbaronline@gmail.com.
+## Files on your computer
+
+Claude reads the files you name and writes the files you ask for, such as a business brief, a lead list or a report. It also uses a temporary file for the input of a search you approved. They stay where you save them. The plugin does not read or change Claude's memory or past conversations and does not look through other files. Reports contain no trackers and load nothing from the internet; clicking a source link opens that website.
+
+## How long data is kept, and deletion
+
+The author holds no copy of your searches or results. Delete local files yourself. Delete runs and results in your Apify account, where Apify's retention settings apply.
+
+## People and businesses in the results
+
+The searches read public pages: company websites, directories and map listings, job posts, reviews, company registries, tenders, ad libraries, news, professional profiles, public posts and comments on social and community sites, and creator profiles and channels. Results can include names, job titles, profile links, and published emails and phone numbers. Company listings often include the business's own phone number. Extra contact collection, such as searching websites for emails, stays off during company discovery and is used only for named, relevant businesses.
+
+The usual basis for this kind of business-to-business research is legitimate interest (GDPR Article 6(1)(f)). Users decide what to collect, so they must confirm the basis that applies to them, keep requests small, follow local outreach rules and honour removal requests.
+
+A listed person can ask the user who contacted them to delete their details, and can e-mail hello@khadinakbar.com for help. The author replies, but holds no copy of users' lists and cannot delete from them; each user must remove the person from their files and Apify results and add them to their do-not-contact list.
+
+## Changes
+
+Changes are published in this file, with the date above, and are visible in the repository history.

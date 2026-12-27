@@ -1,111 +1,79 @@
 # Ecommerce sellers source guide
 
-Read the relevant prospecting playbook and shared operating contract. Source titles/IDs do not establish data-use rights. “Verified” means metadata/input schema verified on 2026-10-05, not lead quality or runtime health. Before a run, read the live input schema and pricing with `apify actors info <exact-id> --input`; this page is a routing summary, not a ready-to-run request.
+Purpose, required input and care points for each Actor, checked 2026-12-27 against public metadata. Apply the [contact-use gate](../contact-use.md) and [source access gate](../access-safety.md) first, then read the live input and price with `apify actors info <exact-id> --input` before a run.
 
-Apply the [qualified business/contact-use gate](../contact-use.md) and the [source access gate](../access-safety.md). Provider result bounds are not recommended audience sizes. Fields marked **contact stage** stay disabled during discovery; enable one only for named qualified businesses under the contact-use gate. Fields marked **not used** are network/access controls VibeLeads does not set.
+- **Contact and detail switches:** during discovery, set every switch that collects people, emails or phones to false, including those marked “on by default”. Turn one on only for named, qualified businesses under the contact-use gate. Plain detail, such as an event page or a full job text, may be used when the request needs it and the price allows it.
+- **Leave alone** settings are not filled in by VibeLeads. Proxy settings stay at the Actor's default and are never changed to get past a refusal. Keys, webhooks and personal-data options stay empty or off. Set a fallback or address-guessing setting to off or none if it is on by default; if that is not possible, use another Actor.
+- Check the actual output rows before mapping them. Summary and error rows are not leads.
 
-For every route: verify actual output rows before mapping; preserve company identity, source URL, collection date, contact state and evidence; summary/error rows are not leads.
+## Contents
+
+- [shopify-all-in-one-scraper](#shopify-all-in-one-scraper)
+- [ecommerce-store-scraper](#ecommerce-store-scraper)
+- [woocommerce-product-scraper](#woocommerce-product-scraper)
+- [amazon-seller-scraper](#amazon-seller-scraper)
+- [amazon-seller-email-scraper](#amazon-seller-email-scraper)
+- [etsy-shop-details-scraper](#etsy-shop-details-scraper)
+- [tiktok-shop-scraper](#tiktok-shop-scraper)
 
 ## shopify-all-in-one-scraper
 
-`khadinakbar/shopify-all-in-one-scraper` · ID `pOI3iJZfm6l7C6xPD` · build 1.1.4 · required: mode-specific (check live schema).
-Extract products, collections, reviews, and merchant contact info from any Shopify store.
+`khadinakbar/shopify-all-in-one-scraper` · [Store page](https://apify.com/khadinakbar/shopify-all-in-one-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `storeUrls` | array | Shopify Store URLs / Domains |
-| `scrapeProducts` | boolean | Scrape Products |
-| `scrapeCollections` | boolean | Scrape Collections |
-| `scrapeReviews` | boolean | Scrape Customer Reviews |
-| `scrapeContactInfo` | boolean | Scrape Merchant Contact Info **contact stage** |
-| `maxProductsPerStore` | integer (min 1) | Max Products per Store |
-| `maxCollectionsPerStore` | integer (min 1) | Max Collections per Store |
-| `maxReviewsPerProduct` | integer (min 1) | Max Reviews per Product |
+Read a public Shopify store: products with prices, variants and stock, collections, ratings, reviews, and a store profile with theme, apps and ad pixels.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `scrapeContactInfo`.
 
 ## ecommerce-store-scraper
 
-`khadinakbar/ecommerce-store-scraper` · ID `43imkJ5nkiEbP4281` · build 1.0.21 · required: mode-specific (check live schema).
+`khadinakbar/ecommerce-store-scraper` · [Store page](https://apify.com/khadinakbar/ecommerce-store-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `startUrls` | array | Store or Product URLs |
-| `maxProducts` | integer (min 1; max 10000) | Max products per run |
-| `includeVariants` | boolean | Include product variants |
-| `includeDescription` | boolean | Include product description |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape ecommerce products, prices, discounts, variants, stock, images, public reviews and optional AI summaries from Shopify, WooCommerce or any online store.
+
+- Required input: depends on the mode; check the live input.
+- Leave alone: `proxyConfiguration`.
 
 ## woocommerce-product-scraper
 
-`khadinakbar/woocommerce-product-scraper` · ID `wNKFSEi4wb1iXE87g` · build 0.1.6 · required: `storeUrls`.
+`khadinakbar/woocommerce-product-scraper` · [Store page](https://apify.com/khadinakbar/woocommerce-product-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `storeUrls` | array | WooCommerce store URLs |
-| `maxProducts` | integer (min 1; max 10000) | Maximum products per run |
-| `search` | string | Product search query |
-| `categoryIds` | array | WooCommerce category IDs |
-| `stockStatuses` | array (one of instock, outofstock, onbackorder) | Stock-status filter |
-| `onSale` | boolean | Only products on sale |
-| `featured` | boolean | Only featured products |
-| `sortBy` | string (one of date, price, popularity, rating) | Sort products by |
-| `sortOrder` | string (one of asc, desc) | Sort direction |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape public WooCommerce product catalogs for price, stock, rating and category monitoring in competitor or supplier research. Returns normalized product rows with price, availability, reviews and source provenance.
+
+- Required input: depends on the mode; check the live input.
+- Leave alone: `proxyConfiguration`.
 
 ## amazon-seller-scraper
 
-`khadinakbar/amazon-seller-scraper` · ID `vzyaCFYKCjXkDp7DK` · build 0.3.5 · required: mode-specific (check live schema).
-Provide at least one of: sellerIds, startUrls (seller / storefront / product URLs), or asins. Returns one record per Amazon seller with business name + address, feedback ratings, and optional storefront products.
+`khadinakbar/amazon-seller-scraper` · [Store page](https://apify.com/khadinakbar/amazon-seller-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `sellerIds` | array | Seller IDs |
-| `startUrls` | array | Start URLs |
-| `asins` | array | Product ASINs |
-| `country` | string (18 options) | Amazon marketplace |
-| `includeFeedback` | boolean | Include recent feedback comments |
-| `maxFeedback` | integer (min 0; max 100) | Max feedback comments |
-| `includeStorefrontProducts` | boolean | Also list storefront products |
-| `maxStorefrontProducts` | integer (min 1; max 2000) | Max storefront products per seller |
-| `maxStorefrontPages` | integer (min 1; max 20) | Max storefront pages per seller |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape Amazon sellers — business name, legal address, feedback ratings, rating distribution, and storefront products — from seller IDs, storefront/profile URLs, or product ASINs across 18 marketplaces.
+
+- Required input: depends on the mode; check the live input.
+- Leave alone: `proxyConfiguration`.
 
 ## amazon-seller-email-scraper
 
-`khadinakbar/amazon-seller-email-scraper` · ID `F9WSyqdmOnC76yM4h` · build 1.0.19 · required: mode-specific (check live schema).
-Use this Actor to find contact emails that sellers publicly disclose on Amazon seller pages or their own official websites. It does not infer addresses or verify mailbox deliverability.
+`khadinakbar/amazon-seller-email-scraper` · [Store page](https://apify.com/khadinakbar/amazon-seller-email-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `sellerIds` | array | Amazon seller IDs |
-| `startUrls` | array | Amazon seller, storefront, or product URLs |
-| `marketplace` | string (18 options) | Amazon marketplace |
-| `discoverWebsiteEmails` | boolean | Discover emails on official seller websites **contact stage** |
-| `companyWebsites` | array | Known official seller websites |
-| `maxResults` | integer (min 1; max 100) | Maximum seller profiles |
-| `maxContactPages` | integer (min 1; max 5) | Maximum official website pages per seller **contact stage** |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Find published contact emails for Amazon sellers from seller profiles and the sellers' own websites, with source URLs. A contact-stage route.
+
+- Required input: depends on the mode; check the live input.
+- Contact and detail switches: `discoverWebsiteEmails` (on by default).
 
 ## etsy-shop-details-scraper
 
-`khadinakbar/etsy-shop-details-scraper` · ID `ZAe4FkllNBm4EwWe0` · build 0.2.4 · required: mode-specific (check live schema).
-Use this actor when you need public profile details for known Etsy shops. Supply shop URLs, shop names, or both. This actor does not search products, download reviews, or scrape listing details.
+`khadinakbar/etsy-shop-details-scraper` · [Store page](https://apify.com/khadinakbar/etsy-shop-details-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `shopUrls` | array | Etsy shop URLs |
-| `shopNames` | array | Etsy shop names |
-| `maxShops` | integer (min 1; max 100) | Maximum shops |
-| `includeShopSections` | boolean | Include shop sections |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Extract public Etsy shop profiles by URL, shop name or niche keyword.
+
+- Required input: depends on the mode; check the live input.
+- Leave alone: `proxyConfiguration`.
 
 ## tiktok-shop-scraper
 
-`khadinakbar/tiktok-shop-scraper` · ID `CsvGzdxkpcqmRf3FM` · build 0.1.18 · required: `productUrls`.
-Provide one or more TikTok Shop product URLs. The actor extracts price, variants, seller, sold count, ratings, images, and (optionally) reviews. Search/shop/category modes are on the v0.2 roadmap.
+`khadinakbar/tiktok-shop-scraper` · [Store page](https://apify.com/khadinakbar/tiktok-shop-scraper)
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `productUrls` | array | Product URLs |
-| `includeReviews` | boolean | Include reviews |
-| `maxReviewsPerProduct` | integer (min 1; max 1000) | Max reviews per product |
-| `proxyConfiguration` | object | Restricted access control **not used** |
+Scrape TikTok Shop from a search keyword, product URL, shop URL or category slug, with the input type auto-detected. Returns price, variants, seller, sold count, ratings and reviews.
+
+- Required input: depends on the mode; check the live input.

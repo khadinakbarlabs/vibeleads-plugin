@@ -1,12 +1,13 @@
 ---
 name: local-business-prospecting
-description: Find and qualify local business prospects by category and territory, using directories and evidence of a service opportunity. Use for agencies, freelancers, and location-based B2B sales.
+description: Finds and qualifies local business prospects by category and territory, using directories and evidence of a service opportunity. Use for agencies, freelancers, and location-based B2B sales.
 ---
 
 # Local Business Prospecting
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guide: [local businesses](../lead-engine/references/sources/local-businesses.md). Read the live input before a run.
 
 Read [local playbook](references/playbook.md). Confirm category, city/region, independent/franchise policy and service sold. Category relevance and location come before rating thresholds. Directory location labels do not prove a radius; disclose when geospatial filtering is unavailable.
 

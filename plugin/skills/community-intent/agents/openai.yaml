@@ -1,4 +1,4 @@
 interface:
   display_name: "Community Intent"
-  short_description: "Research and qualify relevant business prospects"
+  short_description: "Find public posts that show demand"
   default_prompt: "Use $community-intent to help with my B2B prospecting workflow."

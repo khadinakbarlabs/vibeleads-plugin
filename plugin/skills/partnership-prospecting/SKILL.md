@@ -1,12 +1,13 @@
 ---
 name: partnership-prospecting
-description: Find relevant event, newsletter, community, and channel partners and prepare a reciprocal-value shortlist. Use for co-marketing, sponsorship, affiliate, or ecosystem partner discovery.
+description: Finds relevant event, newsletter, community, and channel partners and prepares a reciprocal-value shortlist. Use for co-marketing, sponsorship, affiliate, or ecosystem partner discovery.
 ---
 
 # Partnership Prospecting
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guide: [events and partnerships](../lead-engine/references/sources/events-and-partnerships.md). Read the live input before a run.
 
 Read [partnership playbook](references/playbook.md). Define partner type, audience/customer overlap, region, dates and reciprocal value. Attendee counts and followers do not prove commercial audience quality. Organizers, sponsors, exhibitors and attendees are different entities.
 
