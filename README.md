@@ -42,7 +42,7 @@ Add a remote MCP server named "vibeleads" with the URL
 https://www.vibeleads.app/mcp
 Use OAuth sign-in with my Apify account. Keep any token out of chat and out of
 checked-in files. When it is connected, call check_my_account and tell me who
-is signed in. Then call lead_agent and ask me what I sell.
+is signed in. Then ask me what I sell and call plan_lead_search.
 ```
 
 **4. Say your first sentence.**
@@ -60,7 +60,7 @@ VibeLeads proposes buyer groups, plans a search with its maximum charge, and sta
 ![One sentence in, a checked lead list out: describe, plan, approve, find, check, fill in, use](assets/vibeleads-flow.png)
 
 1. **Describe.** Say what you sell and who buys it, or give your website.
-2. **Plan.** `lead_agent` asks one question at a time, then shows where it will look and the most the search can spend.
+2. **Plan.** `plan_lead_search` asks one question at a time, then shows where it will look and the most the search can spend.
 3. **Approve.** One yes, one spending limit.
 4. **Find, check, fill in.** Sources are searched side by side, repeats are joined, and emails and phones are filled cheapest step first.
 5. **Use.** Read the list in chat, export a CSV or repeat a local search weekly. Your assistant drafts the first message. You send it.
@@ -111,7 +111,7 @@ For another desktop stdio client set the command to `npx` and the arguments to `
 
 The skills plugin is the backup when you cannot add the connector. It keeps the identifier `vibeleads-b2b@vibeleads-local` and the `plugin/` installation path. It adds research, lead-quality review and reporting skills. Its tagged ZIPs remain available. [B2B skills and install instructions](SKILLS-PLUGIN.md) · [Release downloads](https://github.com/khadinakbarlabs/vibeleads-plugin/releases/latest)
 
-Claude Code can also use this checkout’s project-level MCP entry. Choose either the plugin connection or the project connection to avoid registering the same server twice. To check the plugin files offline, run `node connector/tests/check-plugin.mjs`. The tools themselves come live from the server, so check the actions shown in your chat as well.
+Claude Code can also use this checkout’s project-level MCP entry. Choose either the plugin connection or the project connection to avoid registering the same server twice. To check the plugin files offline, run `node scripts/check-connector.mjs`. The tools themselves come live from the server, so check the actions shown in your chat as well.
 
 ## Run the web app
 
