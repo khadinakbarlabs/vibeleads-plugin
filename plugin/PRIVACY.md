@@ -1,6 +1,6 @@
 # VibeLeads privacy policy
 
-Publisher and maintainer: Khadin Akbar. This policy covers the open-source VibeLeads plugin at [the public repository](https://github.com/khadinakbarlabs/vibeleads).
+Publisher and maintainer: Khadin Akbar. This policy covers the open-source VibeLeads plugin at [the public repository](https://github.com/khadinakbarlabs/vibeleads-plugin).
 
 This skills-only package contains only instructions, public source summaries and examples, with no scripts. It contains no hosted VibeLeads service, data-provider key or automatic telemetry. The assistant reads the local files you name and writes the outputs you request; the package does not transmit them. Visual reports use embedded local styles/scripts, with no remote assets or tracking. Clicking an evidence link can open the user's source site.
 
@@ -12,4 +12,4 @@ Business briefs, session handoffs, deliberate feedback and private reports can b
 
 When connected to a VibeLeads backend with seller projects, the authenticated Apify account stores project briefs, first-party excerpts, profiles, preferences, buyer evidence and feedback in its named VibeLeads store. Each project has its own records. People sharing one Apify identity share its project access. Buyer excerpts, original URLs, raw query descriptions and returned candidate details follow the backend’s result-retention policy. Project accounting retains amounts, bill references and their supporting billing notes, source activity, and hashed identities used to count distinct opportunities. Brand settings, accounting and feedback persist in the account until removed. Users can manage stored data in Apify.
 
-Data sources, legal basis and opt-out: the plugin uses public business information only (company websites, directories and maps listings, public job posts, reviews, company registries and public professional profiles), collected on the user's own Apify account. The legal basis is legitimate interest in business-to-business outreach (GDPR Article 6(1)(f)). Anyone listed can ask to be removed by e-mailing khadinakbaronline@gmail.com.
+Data sources, legal basis and opt-out: the plugin uses public business information only (company websites, directories and maps listings, public job posts, reviews, company registries and public professional profiles), collected on the user's own Apify account. The legal basis is legitimate interest in business-to-business outreach (GDPR Article 6(1)(f)). Anyone listed can ask to be removed by e-mailing hello@khadinakbar.com.

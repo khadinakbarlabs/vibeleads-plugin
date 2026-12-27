@@ -1,11 +1,11 @@
 {
   "name": "vibeleads-b2b",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "Context-aware B2B prospecting, enrichment, email quality, feedback, visual reports and bounded recurring research skills.",
   "author": {
     "name": "Khadin Akbar"
   },
   "license": "MIT",
-  "homepage": "https://github.com/khadinakbarlabs/vibeleads",
-  "repository": "https://github.com/khadinakbarlabs/vibeleads"
+  "homepage": "https://github.com/khadinakbarlabs/vibeleads-plugin",
+  "repository": "https://github.com/khadinakbarlabs/vibeleads-plugin"
 }

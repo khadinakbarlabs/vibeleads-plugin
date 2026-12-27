@@ -10,7 +10,7 @@ VibeLeads is a skills-only plugin for your AI assistant. It brings the prospecti
 
 - **Where the data comes from:** public business information only: company websites, business directories and maps listings, public job posts, public reviews, public company registries and public professional profiles. VibeLeads collects it through VibeLeads Actors that run on the user's own Apify account; the plugin holds no database of people.
 - **Legal basis:** legitimate interest in business-to-business outreach (GDPR Article 6(1)(f)), limited to work contact details that a business or professional has made public. Users must keep requests minimal and follow the outreach rules that apply to them.
-- **Opt-out:** anyone listed can ask to be removed by e-mailing khadinakbaronline@gmail.com with the business name or address to suppress. The maintainer replies to confirm. Because each search runs on a user's own account, users must also honour removal requests: delete the person from their exports and add them to their do-not-contact list so later searches skip them.
+- **Opt-out:** anyone listed can ask to be removed by e-mailing hello@khadinakbar.com with the business name or address to suppress. The maintainer replies to confirm. Because each search runs on a user's own account, users must also honour removal requests: delete the person from their exports and add them to their do-not-contact list so later searches skip them.
 
 ## Start with a normal request
 
@@ -78,7 +78,7 @@ Scheduled research uses the host’s supported scheduler with explicit scope, ti
 
 ## Install from the same repository
 
-**Install from GitHub.** In Claude Code use `claude plugin marketplace add khadinakbarlabs/vibeleads` followed by `claude plugin install vibeleads-b2b@vibeleads-local`. Codex users can clone the repository, run `codex plugin marketplace add /absolute/path/to/vibeleads`, then `codex plugin add vibeleads-b2b@vibeleads-local`.
+**Install from GitHub.** In Claude Code use `claude plugin marketplace add khadinakbarlabs/vibeleads-plugin` followed by `claude plugin install vibeleads-b2b@vibeleads-local`. Codex users can clone the repository, run `codex plugin marketplace add /absolute/path/to/vibeleads`, then `codex plugin add vibeleads-b2b@vibeleads-local`.
 
 **Install from a downloaded ZIP.** Extract a root ZIP into its own folder, or open the vibeleads-b2b folder from a portable ZIP. Replace YOUR_FOLDER below with the full path of the folder containing this README, then run the pair for your client.
 
@@ -96,7 +96,7 @@ Reload your client. Try “Find buyers for my product” or invoke the lead-engi
 
 Cursor: copy the whole plugin into `~/.cursor/plugins/local/vibeleads-b2b`, reload the window and verify its 26 skills in Customize. A same-name marketplace edition takes precedence; external symlinks are unsupported. Other Agent Skills hosts can discover the shared `skills/` directory; keep the whole directory together because the skills share resources.
 
-See [platform support](https://github.com/khadinakbarlabs/vibeleads/blob/main/docs/platform-support.md) for tested and untested surfaces. Loading skills, connecting data, and marketplace approval are separate checks.
+See [platform support](https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/docs/platform-support.md) for tested and untested surfaces. Loading skills, connecting data, and marketplace approval are separate checks.
 
 ## Working with your own files
 
@@ -106,4 +106,4 @@ The plugin contains only instructions and reference text, no scripts. Your assis
 
 [Privacy](PRIVACY.md), [terms](TERMS.md), [security](SECURITY.md), [support](SUPPORT.md), [inspiration and attribution](THIRD-PARTY-NOTICES.md).
 
-The source is published at [khadinakbarlabs/vibeleads-plugin](https://github.com/khadinakbarlabs/vibeleads). Tagged packages are available from [GitHub Releases](https://github.com/khadinakbarlabs/vibeleads/releases). Vendor directory review and approval are separate from GitHub availability; see the [submission handoff](https://github.com/khadinakbarlabs/vibeleads/blob/main/docs/submission-handoff.md) for observed status.
+The source is published at [khadinakbarlabs/vibeleads-plugin](https://github.com/khadinakbarlabs/vibeleads-plugin). Tagged packages are available from [GitHub Releases](https://github.com/khadinakbarlabs/vibeleads-plugin/releases). Vendor directory review and approval are separate from GitHub availability; see the [submission handoff](https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/docs/submission-handoff.md) for observed status.

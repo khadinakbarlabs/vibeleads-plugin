@@ -76,7 +76,7 @@ This preview uses fictional demonstration records. Scheduled research uses the h
 
 ## Install from the same repository
 
-Claude Code: install from GitHub with `/plugin marketplace add khadinakbarlabs/vibeleads`, then `/plugin install vibeleads-b2b@vibeleads-local`. For local development, test with `claude --plugin-dir /absolute/path/to/vibeleads/plugin`, then use `/vibeleads-b2b:lead-engine` or natural language. For a local marketplace, run `/plugin marketplace add /absolute/path/to/vibeleads` followed by `/plugin install vibeleads-b2b@vibeleads-local` in Claude Code.
+Claude Code: install from GitHub with `/plugin marketplace add khadinakbarlabs/vibeleads-plugin`, then `/plugin install vibeleads-b2b@vibeleads-local`. For local development, test with `claude --plugin-dir /absolute/path/to/vibeleads/plugin`, then use `/vibeleads-b2b:lead-engine` or natural language. For a local marketplace, run `/plugin marketplace add /absolute/path/to/vibeleads` followed by `/plugin install vibeleads-b2b@vibeleads-local` in Claude Code.
 
 Codex/OpenAI: the installable folder uses the portable Agent Plugins format. For supported local Codex CLI, add this repository with `codex plugin marketplace add /absolute/path/to/vibeleads`, then `codex plugin add vibeleads-b2b@vibeleads-local`. Restart/reload the host and verify component exposure. The package cannot make a local executable available to a cloud chat that lacks shell access.
 
@@ -101,7 +101,7 @@ The quality helper processes canonical, evidence-mapped records; it does not gue
 
 [Privacy](plugin/PRIVACY.md), [terms](plugin/TERMS.md), [security](plugin/SECURITY.md), [support](plugin/SUPPORT.md), [inspiration and attribution](plugin/THIRD-PARTY-NOTICES.md).
 
-The source is published at [khadinakbarlabs/vibeleads-plugin](https://github.com/khadinakbarlabs/vibeleads). Tagged packages are available from [GitHub Releases](https://github.com/khadinakbarlabs/vibeleads/releases). Vendor directory review and approval are separate from GitHub availability; see the [submission handoff](docs/submission-handoff.md) for observed status.
+The source is published at [khadinakbarlabs/vibeleads-plugin](https://github.com/khadinakbarlabs/vibeleads-plugin). Tagged packages are available from [GitHub Releases](https://github.com/khadinakbarlabs/vibeleads-plugin/releases). Vendor directory review and approval are separate from GitHub availability; see the [submission handoff](docs/submission-handoff.md) for observed status.
 
 ## Distribution boundary
 
