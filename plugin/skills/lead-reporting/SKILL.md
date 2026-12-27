@@ -1,13 +1,13 @@
 ---
 name: lead-reporting
-description: Create a private HTML, Markdown or JSON report from saved B2B prospects, compare lead-research sessions or explain list quality and coverage. Use for prospect dashboards and weekly lead reviews; supplied files need no live collection.
+description: Creates a private HTML, Markdown or JSON report from saved B2B prospects, compares lead-research sessions or explains list quality and coverage. Use for prospect dashboards and weekly lead reviews; supplied files need no live collection.
 ---
 
 # Lead Reporting
 
 Apply the [shared contract](../lead-engine/references/operating-contract.md) and [report guide](references/report-guide.md).
 
-Lead with the business result: best prospects, why they fit/why now, completeness and the next action. For a small result, a concise table is enough. For larger/recurring work, create a private interactive HTML brief plus readable Markdown and structured JSON when useful. Default cards show company, score, evidence and uncertainty; minimize exposed contact data and keep full mappings separate.
+Lead with the business result: best prospects, why they fit/why now, completeness and the next action. For a small result, a concise table is enough. For a larger result, offer a private HTML report, with Markdown or JSON if useful, and create it when the user asks for a report or agrees. Default cards show company, score, evidence and uncertainty; minimize exposed contact data and keep full mappings separate.
 
 Use actual canonical input records, observed coverage and attributed actual spend/reserved allowances. Recalculate quality with the shared rules in the record contract rather than trusting imported scores or `email_sendable` claims. Never equate company counts with email counts, job success with complete source coverage, or score with conversion probability.
 

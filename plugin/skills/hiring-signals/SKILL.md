@@ -1,12 +1,13 @@
 ---
 name: hiring-signals
-description: Find companies with relevant job postings and interpret dated hiring or expansion signals for B2B prospecting. Use for employers hiring a role, first-team hires, or recruiting-related leads.
+description: Finds companies with relevant job postings and interprets dated hiring or expansion signals for B2B prospecting. Use for employers hiring a role, first-team hires, or recruiting-related leads.
 ---
 
 # Hiring Signals
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guide: [hiring and expansion](../lead-engine/references/sources/hiring-and-expansion.md). Read the live input before a run.
 
 Read [hiring playbook](references/playbook.md). Translate requested roles into separate queries with sensible synonyms. Preserve location, remote/hybrid/on-site and requested posting-date window. One broad OR query can hide coverage failures; report which role searches completed.
 

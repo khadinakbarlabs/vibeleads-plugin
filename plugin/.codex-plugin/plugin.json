@@ -1,7 +1,7 @@
 {
   "name": "vibeleads-b2b",
-  "version": "0.5.5",
-  "description": "Context-aware B2B prospecting, enrichment, email quality, feedback, visual reports and bounded recurring research skills.",
+  "version": "0.5.6",
+  "description": "B2B prospecting skills: pick buyers, find and qualify companies, check buying signals, find published business contacts, check email lists and draft outreach. Live searches run on your own Apify account.",
   "author": {
     "name": "Khadin Akbar"
   },
@@ -20,12 +20,12 @@
   "interface": {
     "displayName": "VibeLeads: B2B Lead Finder",
     "shortDescription": "Find and qualify B2B leads",
-    "longDescription": "A business productivity toolkit for B2B sales teams, agencies and founders. Understand your offer, choose useful prospecting segments, discover companies, research buying signals, enrich public business contacts, check email quality and prepare evidence-backed lead lists. Reuse scoped business context and session handoffs, refine targeting from deliberate feedback, compare sessions and create private visual reports. Includes bounded recurring-research guidance using a supported host scheduler. Prefers Khadin Akbar’s Actors with verified third-party fallback for gaps/failures. Use a supported Apify connection for live collection; usage is billed to your own account. No bundled server, sender, telemetry or background service. Planning and imported-file analysis need no data key. Live collection and scheduling depend on actual host tools, access and authorization. Company discovery keeps optional contact harvesting disabled. Targeted enrichment is limited to named qualified businesses and relevant permitted business contact routes; contact quality does not establish permission to message. Outreach remains researched drafts for human review.",
+    "longDescription": "Skills for B2B sales teams, agencies and founders. Describe your offer, choose buyer segments, discover companies, research buying signals, find published business contacts, check email lists and prepare lead lists with a source for every claim. Write a business brief, adjust targeting from your feedback and make visual reports. Uses public Apify Actors by the same author; another publisher's Actor runs only with your yes. Live searches run and are billed on your own Apify account. No server, sender, telemetry or background service. Planning and working with files need no data account. Contact collection stays off during company discovery and is limited to named, qualified businesses. Outreach is drafted for human review and never sent.",
     "developerName": "Khadin Akbar",
     "defaultPrompt": [
-      "I am a video editor.",
-      "Use my feedback to improve this lead list and create a clear visual report.",
-      "Prepare a bounded weekly prospecting review using my saved business context."
+      "I am a video editor. Who should I sell to?",
+      "Improve this lead list from my feedback and make a clear visual report.",
+      "Plan a weekly prospecting review with a set budget and end date."
     ],
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png",

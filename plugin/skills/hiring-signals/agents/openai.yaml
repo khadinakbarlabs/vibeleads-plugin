@@ -1,4 +1,4 @@
 interface:
   display_name: "Hiring Signals"
-  short_description: "Research and qualify relevant business prospects"
+  short_description: "Find companies through dated job posts"
   default_prompt: "Use $hiring-signals to help with my B2B prospecting workflow."

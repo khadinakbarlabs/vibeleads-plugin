@@ -1,12 +1,13 @@
 ---
 name: creator-prospecting
-description: Discover creator businesses and agencies relevant to a B2B offer, then qualify public business channels and audience fit. Use for creator partnerships, agency client discovery, or influencer business research.
+description: Discovers creator businesses and agencies relevant to a B2B offer, then qualifies public business channels and audience fit. Use for creator partnerships, agency client discovery, or influencer business research.
 ---
 
 # Creator Prospecting
 
 Apply the [shared operating contract](../lead-engine/references/operating-contract.md) before acting.
 
+Actor names, required input and settings to leave alone are in the source guide: [creators and agencies](../lead-engine/references/sources/creators-and-agencies.md). Read the live input before a run.
 
 Read [creator playbook](references/playbook.md). Identify whether the objective is a creator as a business customer, partner or channel. Use niche, region and publicly evidenced commercial activity. Follower counts alone do not establish qualified reach or purchasing power.
 

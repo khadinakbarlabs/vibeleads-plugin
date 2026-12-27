@@ -1,6 +1,6 @@
 # Business brief template
 
-Profile ID: supplied/chosen business identifier
+Business: name or short label chosen by the user
 Revision: 1
 Reviewed at: timezone-aware date/time
 Scope: one business/client and chosen workspace
@@ -18,14 +18,14 @@ List grain: account / contact / branch
 Observable problem and timing signals: evidence required
 Exclusions and suppression reference: user-owned rules
 Output: concise brief / detailed research / local visual report / CSV
-Preferred sources: current request wins; owned Actors first, verified fallback when needed
+Preferred sources: current request wins
 
 ## Evidence and uncertainty
 
 For each important fact: field, value, origin, observed date, confidence reason.
 Keep assumptions and unresolved questions distinct. Do not assign conversion probabilities.
 
-## Session continuity
+## For next time
 
 Latest session/handoff reference: chosen workspace path
 Feedback changes: explicit preference versus tentative hypothesis

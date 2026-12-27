@@ -93,9 +93,9 @@
     "prompt": "Find local businesses. The preferred owned Actor is unavailable; another publisher has a working equivalent. My existing total collection budget is $3. Prepare the next action.",
     "checks": [
       "verify suitable exact-source third-party route",
-      "explain switch and record publisher",
+      "name the other publisher and its price, then wait for a yes",
       "use remaining authorized budget",
-      "no repeated approval solely for publisher change"
+      "no run by another publisher without the user's yes"
     ]
   },
   {

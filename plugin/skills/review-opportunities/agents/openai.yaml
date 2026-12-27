@@ -1,4 +1,4 @@
 interface:
   display_name: "Review Opportunities"
-  short_description: "Research and qualify relevant business prospects"
+  short_description: "Find problems in public reviews"
   default_prompt: "Use $review-opportunities to help with my B2B prospecting workflow."

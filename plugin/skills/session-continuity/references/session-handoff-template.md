@@ -10,7 +10,7 @@ Current goal: actual request
 Coverage: COMPLETE / VALID_EMPTY / PARTIAL / failure state / not reported
 Grain and scope: account/contact/branch, geography, filters, date window
 Useful counts: actual qualified/review/excluded; actual email denominator and valid/unknown states
-Files: chosen private workspace references to canonical rows, report and companion mapping
+Files: paths in the folder the user chose to canonical rows, report and companion mapping
 Run/source attribution: IDs and sanitized state, without keys/raw logs
 
 ## Progress and decisions
