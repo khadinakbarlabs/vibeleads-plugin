@@ -189,7 +189,6 @@ Extract reviews from any Google Maps place. Provide Google Maps URLs, Place IDs,
 | `reviewSearchQuery` | string | Review keyword filter |
 | `language` | string (25 options) | 🌍 Language |
 | `countryCode` | string | Country hint |
-| `includePersonalData` | boolean | 🔒 Include reviewer personal data (GDPR) **contact stage** |
 | `proxyConfiguration` | object | Restricted access control **not used** |
 
 ## yelp-reviews-scraper
