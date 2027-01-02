@@ -23,14 +23,14 @@ An **8-person B2B account research and prospecting team** powered by **26 specia
 - **Work contacts (off by default):** only when explicitly requested, organizes published B2B work contacts alongside company research.
 - **Email-list quality:** normalizes and checks syntax/MX quality of user-supplied business email lists (does not prove inbox permission to message).
 - **Local file writes & exports:** writes, updates, deduplicates, exports, and deletes local CSV, JSON, and HTML lead lists, provenance records, feedback, and do-not-contact suppression files inside your chosen workspace folder.
-- **Drafts & review plans:** writes outreach drafts for human review (never sends emails/messages automatically) and helps plan opt-in recurring research checklists (research/draft only; never spends money without per-check approval).
+- **Drafts & review plans:** writes outreach drafts for human review (never sends emails/messages automatically) and helps prepare opt-in recurring research checklists for your host scheduler (only creates/changes a schedule or runs any paid check after your explicit yes with a numeric dollar cap shown first).
 - **Optional Apify research desk:** see the [30-Actor catalog](skills/lead-engine/references/actor-catalog.md).
 
 ## Business contact sources, legal basis & opt-out
 
 - **Data sources:** Publicly available company websites, public business directories, and CSV/JSON exports you supply. This skills-only plugin operates no publisher-hosted contact database.
-- **Legal basis:** Legitimate business interest for relevant B2B commercial inquiry regarding published professional work roles (such as GDPR Art. 6(1)(f) where applicable). Users remain responsible for complying with GDPR, CAN-SPAM, CCPA, and local outreach laws. No private home addresses, personal mobile numbers, or birth dates are collected.
-- **Opt-out & removal:** Any listed person can be removed immediately using the local do-not-contact suppression list, and may email **hello@vibeleads.app** to request removal or suppression.
+- **Legal basis:** Legitimate business interest for relevant B2B commercial inquiry regarding published professional work roles (such as GDPR Art. 6(1)(f) where applicable). Users remain responsible for complying with GDPR, CAN-SPAM, CCPA, and local outreach laws. Only publicly published business details (such as business emails, business phone numbers, and public company listings) are used when requested; no private home addresses, private personal mobile numbers, or birth dates are intentionally collected.
+- **Opt-out & removal:** Any listed person can be removed immediately using the local do-not-contact suppression list, and may email **hello@vibeleads.app** (or publisher contact **hello@khadinakbar.com**) to request removal or suppression.
 
 ## Policies & links
 

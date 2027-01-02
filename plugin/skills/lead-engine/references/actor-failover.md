@@ -8,7 +8,7 @@ VibeLeads uses the Actors in its [catalog](source-catalog.md), all published by 
 
 ## Steps
 
-1. **Try another listed Actor first.** Several cover the same platform. Check its live input and price. Switching between listed Actors for the same source and within the agreed budget needs no new question; mention it in the result.
+1. **Try another listed Actor first — with explicit approval.** Several cover the same platform. Check its live input and price, preview the alternate Actor, input, expected row count, and numeric maximum charge cap, and wait for the user's explicit yes before running it.
 2. **Name the gap.** Unavailable, wrong country or field, missing access, failed run, or partial result. A completed search with no matches is a valid answer, not a failure.
 3. **Settle the first run.** Confirm whether it started, what it returned and what it cost before starting another one. A second start can charge again.
 4. **If no listed Actor fits, ask.** Search the Apify Store without running anything, then give the user one short choice: the Actor's name and publisher, why it is needed, what it returns, its price and the most it could cost, and that it is made by someone else. Offer the other options too: stop with the partial result, or use an export the user provides.
@@ -32,7 +32,7 @@ Exact name and publisher, public status, current build, live input, output, requ
 
 | Situation | What to do |
 | --- | --- |
-| Listed Actor is gone or retired | Use another listed Actor for the same source; otherwise ask. |
+| Listed Actor is gone or retired | Propose another listed Actor with input, row count, and max charge cap, and wait for a yes. |
 | Run failed but returned usable rows | Keep them, settle the cost, collect only the missing part. |
 | Run finished with no matches | Report it. Do not spend again automatically. |
 | Only another publisher covers the source | Show name, publisher and price, then wait for a yes. |
