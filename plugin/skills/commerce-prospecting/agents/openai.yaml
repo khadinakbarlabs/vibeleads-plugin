@@ -1,4 +1,0 @@
-interface:
-  display_name: "Commerce Prospecting"
-  short_description: "Find merchants, suppliers and tenders"
-  default_prompt: "Use $commerce-prospecting to help with my B2B prospecting workflow."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Competitive Signals"
-  short_description: "Check ad activity and technology evidence"
-  default_prompt: "Use $competitive-signals to help with my B2B prospecting workflow."

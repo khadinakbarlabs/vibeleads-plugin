@@ -27,7 +27,7 @@ Exact names, required input and settings to leave alone are in the [source guide
 
 ## Apollo, ZoomInfo and other actual providers
 
-Support a named provider by analyzing an export the user supplies, with accurate attribution. No listed Actor has licensed Apollo, ZoomInfo or similar database access, and an Apify login does not provide it.
+Support a named provider by analyzing an export the user supplies, with accurate attribution. No listed Actor has licensed Apollo, ZoomInfo or similar database access, and an Apify sign-in does not provide it.
 
 Without an export, offer a clearly labeled alternative without claiming vendor affiliation, and get agreement before changing the source. Another publisher's Actor also needs the user's yes. Do not invent an endpoint, install a server, ask for vendor keys, or present a published or pattern-based email as mailbox-checked.
 

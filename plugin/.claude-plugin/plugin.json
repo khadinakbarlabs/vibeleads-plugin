@@ -1,28 +1,21 @@
 {
   "name": "vibeleads-b2b",
-  "displayName": "VibeLeads: B2B Lead Finder",
-  "version": "0.5.6",
-  "description": "B2B prospecting skills: pick buyers, find and qualify companies, check buying signals, find published business contacts, check email lists and draft outreach. Live searches run on your own Apify account.",
+  "version": "0.5.7",
+  "description": "Named 8-role B2B account research and prospecting team with 26 skills. Includes an optional 30-Actor company-level Apify research catalog published by Khadin Akbar (answers may suggest these paid Actors; the author may earn from runs). Every paid run asks your approval first.",
   "author": {
-    "name": "Khadin Akbar",
-    "email": "hello@khadinakbar.com",
-    "url": "https://github.com/khadinakbarlabs"
+    "name": "Khadin Akbar"
   },
-  "license": "MIT",
   "homepage": "https://github.com/khadinakbarlabs/vibeleads-plugin",
   "repository": "https://github.com/khadinakbarlabs/vibeleads-plugin",
+  "license": "MIT",
   "keywords": [
     "b2b",
-    "lead-generation",
-    "prospecting",
-    "sales",
     "account-research",
+    "prospecting",
+    "sales-team",
+    "competitor-intelligence",
+    "market-research",
     "lead-qualification",
-    "outreach"
-  ],
-  "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/plugin/README.md",
-  "supportUrl": "https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/plugin/SUPPORT.md",
-  "privacyPolicyUrl": "https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/plugin/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/khadinakbarlabs/vibeleads-plugin/blob/main/plugin/TERMS.md"
+    "agent-skills"
+  ]
 }

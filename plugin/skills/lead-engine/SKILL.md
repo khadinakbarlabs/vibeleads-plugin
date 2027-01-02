@@ -5,7 +5,7 @@ description: Plans B2B prospecting from an offer to an evidence-backed lead list
 
 # VibeLeads Lead Engine
 
-When a seller describes their website, product, service or trade, follow [seller intake](references/seller-intake.md) and the [seller methods](references/seller-methods.md) table. Live Actor calls use the user's own Apify CLI login (`apify login`) or an existing Apify connection.
+When a seller describes their website, product, service or trade, follow [seller intake](references/seller-intake.md) and the [seller methods](references/seller-methods.md) table. Live Actor calls use the user's own Apify CLI login (`Apify sign-in`) or an existing Apify connection.
 
 Start with the user's requested result and available business context. Choose the shortest route below; a file report does not require connection onboarding, a new ICP, or a paid pilot. “Continue” needs a known prospecting task; if there is none, ask what to continue.
 

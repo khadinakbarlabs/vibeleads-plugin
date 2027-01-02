@@ -1,4 +1,0 @@
-interface:
-  display_name: "Startup Prospecting"
-  short_description: "Find startups and launches"
-  default_prompt: "Use $startup-prospecting to help with my B2B prospecting workflow."

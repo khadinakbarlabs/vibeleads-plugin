@@ -1,4 +1,0 @@
-interface:
-  display_name: "Business Context"
-  short_description: "Write a business brief for prospecting"
-  default_prompt: "Use $business-context for my B2B prospecting workflow."

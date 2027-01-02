@@ -1,4 +1,0 @@
-interface:
-  display_name: "Source Planning"
-  short_description: "Choose lead sources and show gaps"
-  default_prompt: "Use $source-planning to help with my B2B prospecting workflow."

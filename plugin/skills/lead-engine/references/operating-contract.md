@@ -24,7 +24,7 @@ Apply the [qualified business/contact-use gate](contact-use.md) at every stage. 
 
 Apply the [source access gate](access-safety.md) before every live action. Stop on denied access, challenges and rate limits. Switch off any blocked-page, fallback or address-guessing setting that is on by default; leaving it out does not switch it off. If it cannot be switched off, use another route. Proxy settings stay at the Actor's default. Another Actor, a resumed dataset or recurring work cannot retry a denied source through a different identity or network path. Independently licensed APIs and user exports remain useful permitted alternatives.
 
-Live collection needs the user's own Apify account. The user runs `apify login` once; the official CLI keeps the login. Never ask for a key in chat, never read credential files, and never put a key in a command, URL, example, export, screenshot or repository.
+Live collection needs the user's own Apify account. The user runs `Apify sign-in` once; the official CLI keeps the login. Never ask for a key in chat, never read credential files, and never put a key in a command, URL, example, export, screenshot or repository.
 
 Reusing an already connected tool is allowed when it supports the exact Actor identity, live schema inspection, enforceable spending controls and complete collection. No new MCP service is bundled. Host limitations must be visible; missing shell/tool access means plan/import mode, not invented tool calls.
 

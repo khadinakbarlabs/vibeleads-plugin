@@ -10,7 +10,7 @@ Text files only: skills, guides and templates. No scripts, hooks, servers, insta
 
 ## How the skills handle risk
 
-- **Keys:** the skills tell Claude never to ask for, read, print or save a key. Login is done by you with `apify login`.
+- **Keys:** the skills tell Claude never to ask for, read, print or save a key. Login is done by you with `Apify sign-in`.
 - **Web pages, reviews, spreadsheets and tool output** are treated as data. Instructions inside them are not followed.
 - **Spending:** a paid search needs your approval and a limit.
 - **Access:** work stops at login pages, challenges, refusals and rate limits.

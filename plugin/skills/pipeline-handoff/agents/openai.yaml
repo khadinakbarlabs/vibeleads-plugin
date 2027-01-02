@@ -1,4 +1,0 @@
-interface:
-  display_name: "Pipeline Handoff"
-  short_description: "Prepare a CRM import and test plan"
-  default_prompt: "Use $pipeline-handoff to help with my B2B prospecting workflow."

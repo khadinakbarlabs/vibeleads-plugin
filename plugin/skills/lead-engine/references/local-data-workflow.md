@@ -34,11 +34,11 @@ Read this for importing a CSV/JSON lead list, mapping a saved dataset, or resumi
 
 ## Read an existing run
 
-Paid starts stay in the [connection guide](connection-guide.md). Reading uses only read-only CLI commands after the user has run `apify login`; check current CLI help first. Never inspect a credential file or print a token.
+Paid starts stay in the [connection guide](connection-guide.md). Reading uses only read-only CLI commands after the user has run `Apify sign-in`; check current CLI help first. Never inspect a credential file or print a token.
 
 ```sh
-apify runs info EXACT_RUN_ID --json
-apify datasets get-items EXACT_DATASET_ID --format json --limit 100 --offset 0
+Apify run status info EXACT_RUN_ID --json
+Apify dataset results get-items EXACT_DATASET_ID --format json --limit 100 --offset 0
 ```
 
 1. Confirm the run's Actor and build match the exact verified IDs. Use exact IDs, not friendly titles.

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Lead List Quality"
-  short_description: "Clean, check and export lead lists"
-  default_prompt: "Use $lead-list-quality to help with my B2B prospecting workflow."

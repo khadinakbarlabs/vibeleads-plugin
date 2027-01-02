@@ -1,4 +1,0 @@
-interface:
-  display_name: "Email Validation"
-  short_description: "Check a business email list for problems"
-  default_prompt: "Use $email-validation to check my business emails for format, mail-server and shared-inbox problems."

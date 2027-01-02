@@ -1,4 +1,0 @@
-interface:
-  display_name: "Partnership Prospecting"
-  short_description: "Find events and partner channels"
-  default_prompt: "Use $partnership-prospecting to help with my B2B prospecting workflow."
