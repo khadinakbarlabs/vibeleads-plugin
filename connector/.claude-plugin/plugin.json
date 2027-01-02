@@ -1,11 +1,12 @@
 {
   "name": "vibeleads",
-  "version": "2.0.3",
-  "description": "Named 6-role B2B lead research team powered by the VibeLeads hosted connector at vibeleads.app using your own Apify account. Shows the max charge and waits for your yes before every paid search (the author may earn from Actor checks).",
+  "version": "2.0.4",
+  "description": "Named 6-role B2B lead and work-contact research team connected to vibeleads.app using your own Apify account (author may earn from Actor checks). Plans searches, cleans/exports lists, manages do-not-contact removals, and drafts outreach (never sends). Quotes max charge and asks first; steps <= $0.05 can run up to a $0.50/day cap you can turn off.",
   "author": {
     "name": "Khadin Akbar"
   },
   "homepage": "https://www.vibeleads.app",
+  "privacyPolicyUrl": "https://www.vibeleads.app/privacy",
   "repository": "https://github.com/khadinakbarlabs/vibeleads-plugin",
   "license": "MIT",
   "keywords": [
