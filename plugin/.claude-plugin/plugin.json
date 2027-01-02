@@ -1,7 +1,7 @@
 {
   "name": "vibeleads-b2b",
-  "version": "0.5.7",
-  "description": "Named 8-role B2B account research and prospecting team with 26 skills. Includes an optional 30-Actor company-level Apify research catalog published by Khadin Akbar (answers may suggest these paid Actors; the author may earn from runs). Every paid run asks your approval first.",
+  "version": "0.5.8",
+  "description": "Named 8-role B2B prospecting and market research team with 26 skills. Researches companies, local businesses, ecommerce stores, and (when requested) published work contacts; validates business email lists; drafts outreach for human review (never sends); plans opt-in research checklists; writes/updates/exports/deletes local CSV/JSON/HTML lists and do-not-contact files; and suggests optional paid Apify Actors published by Khadin Akbar (author may earn from checks; every paid check shows a numeric dollar cap and asks your yes first).",
   "author": {
     "name": "Khadin Akbar"
   },

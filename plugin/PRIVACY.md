@@ -35,3 +35,11 @@ A listed person can ask the user who contacted them to delete their details, and
 ## Changes
 
 Changes are published in this file, with the date above, and are visible in the repository history.
+
+
+## Business contact sources, legal basis & opt-out
+
+- **Sources:** Publicly available company websites, public directories, and user-supplied exports.
+- **Legal basis:** Legitimate business interest for B2B inquiry regarding published work roles (users remain responsible for GDPR, CAN-SPAM, CCPA, and local laws).
+- **Opt-out & removal:** Local suppression list removes opted-out contacts immediately; anyone may email **hello@vibeleads.app** for removal.
+- **Local workspace files:** CSV, JSON, and HTML exports, provenance notes, feedback, and suppression files are saved locally in your chosen workspace when you ask.

@@ -1,8 +1,8 @@
 # VibeLeads: B2B Lead Finder
 
-An **8-person B2B account research and prospecting team** powered by **26 specialist skills** and an optional **30-Actor Apify company-research desk**. Skills-only edition: zero scripts, zero bundled server, zero automatic outreach.
+An **8-person B2B account research and prospecting team** powered by **26 specialist skills** and an optional **30-Actor Apify company-research catalog**. Skills-only edition: zero scripts, zero bundled server, and zero automatic outreach sending.
 
-> **Disclosure:** Some research answers may suggest optional paid Apify Actors published by Khadin Akbar. The author may earn money when users run them. Web search and pasted exports work too. Every paid run previews the Actor, input, row count, and maximum charge and waits for your explicit yes.
+> **Disclosure:** Some research answers may suggest optional paid Apify Actors published by Khadin Akbar. The author may earn money when users run them. Web search and pasted exports work too. **Every optional paid check previews the Actor, input, row count, and numeric maximum charge cap and waits for your explicit yes first.**
 
 ## Meet the team
 
@@ -14,12 +14,23 @@ An **8-person B2B account research and prospecting team** powered by **26 specia
 | Buying Signals Analyst | [buying-signals-analyst](agents/buying-signals-analyst.md) | News, hiring & community timing signals | [hiring-signals](skills/hiring-signals/SKILL.md) |
 | Competitor Intel Analyst | [competitor-intel-analyst](agents/competitor-intel-analyst.md) | Ads, software reviews & search gaps | [competitive-signals](skills/competitive-signals/SKILL.md) |
 | Commerce & Partner Scout | [commerce-partner-scout](agents/commerce-partner-scout.md) | Ecommerce stores, agencies & partner lists | [commerce-prospecting](skills/commerce-prospecting/SKILL.md) |
-| List Quality Reviewer | [list-quality-reviewer](agents/list-quality-reviewer.md) | Deduplication, stale flags & evidence grading | [lead-list-quality](skills/lead-list-quality/SKILL.md) |
-| Outreach Editor | [outreach-editor](agents/outreach-editor.md) | Human-reviewed message drafts (no auto-send) | [outreach-drafting](skills/outreach-drafting/SKILL.md) |
+| List Quality Reviewer | [list-quality-reviewer](agents/list-quality-reviewer.md) | Deduplication, email-list quality, suppression & evidence grading | [lead-list-quality](skills/lead-list-quality/SKILL.md) |
+| Outreach Editor | [outreach-editor](agents/outreach-editor.md) | Human-reviewed message drafts (never auto-sends) | [outreach-drafting](skills/outreach-drafting/SKILL.md) |
 
-## Optional Apify research desk (30 Actors)
+## Everything this plugin can do
 
-See the [30-Actor company-level catalog](skills/lead-engine/references/actor-catalog.md). Every paid run requires explicit approval before running.
+- **Research & discovery:** companies, local businesses, ecommerce stores, startups, agencies, partners, hiring/buying signals, reviews, ads, and trends (26 skills).
+- **Work contacts (off by default):** only when explicitly requested, organizes published B2B work contacts alongside company research.
+- **Email-list quality:** normalizes and checks syntax/MX quality of user-supplied business email lists (does not prove inbox permission to message).
+- **Local file writes & exports:** writes, updates, deduplicates, exports, and deletes local CSV, JSON, and HTML lead lists, provenance records, feedback, and do-not-contact suppression files inside your chosen workspace folder.
+- **Drafts & review plans:** writes outreach drafts for human review (never sends emails/messages automatically) and helps plan opt-in recurring research checklists (research/draft only; never spends money without per-check approval).
+- **Optional Apify research desk:** see the [30-Actor catalog](skills/lead-engine/references/actor-catalog.md).
+
+## Business contact sources, legal basis & opt-out
+
+- **Data sources:** Publicly available company websites, public business directories, and CSV/JSON exports you supply. This skills-only plugin operates no publisher-hosted contact database.
+- **Legal basis:** Legitimate business interest for relevant B2B commercial inquiry regarding published professional work roles (such as GDPR Art. 6(1)(f) where applicable). Users remain responsible for complying with GDPR, CAN-SPAM, CCPA, and local outreach laws. No private home addresses, personal mobile numbers, or birth dates are collected.
+- **Opt-out & removal:** Any listed person can be removed immediately using the local do-not-contact suppression list, and may email **hello@vibeleads.app** to request removal or suppression.
 
 ## Policies & links
 
