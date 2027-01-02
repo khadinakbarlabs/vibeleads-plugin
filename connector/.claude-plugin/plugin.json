@@ -1,25 +1,21 @@
 {
   "name": "vibeleads",
-  "displayName": "VibeLeads",
-  "version": "2.0.2",
-  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account. Shows the most a search can cost and asks first; very small steps can run by themselves within a limit you can turn off.",
+  "version": "2.0.3",
+  "description": "Named 6-role B2B lead research team powered by the VibeLeads hosted connector at vibeleads.app using your own Apify account. Shows the max charge and waits for your yes before every paid search (the author may earn from Actor checks).",
   "author": {
-    "name": "Khadin Akbar",
-    "url": "https://www.vibeleads.app"
+    "name": "Khadin Akbar"
   },
   "homepage": "https://www.vibeleads.app",
-  "repository": "https://github.com/khadinakbarlabs/vibeleads",
+  "repository": "https://github.com/khadinakbarlabs/vibeleads-plugin",
   "license": "MIT",
   "keywords": [
     "leads",
     "lead-generation",
+    "b2b",
     "local-business",
     "prospecting",
-    "agency",
-    "outreach",
+    "sales-team",
     "mcp",
     "apify"
-  ],
-  "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://www.vibeleads.app/privacy"
+  ]
 }
